@@ -7,7 +7,12 @@ import { plan } from '../../src/pipeline/plan.mjs';
 import { choices } from '../../src/analysis/references.mjs';
 
 function cli(...args) {
+  return cliWithEnv({}, ...args);
+}
+
+function cliWithEnv(env, ...args) {
   return spawnSync(process.execPath, [join(root, 'packages/builder/bin/openvn-builder.mjs'), ...args], {
+    env: { ...process.env, ...env },
     encoding: 'utf8',
     windowsHide: true,
   });
@@ -29,12 +34,23 @@ test('配置拒绝空目标、错误目标、选项冲突和危险输出', () =>
   assert.throws(() => load({ outputDir: root }), { code: 'UNSAFE_OUTPUT' });
 });
 
-test('Electron 默认启用国内镜像，并可通过配置或命令行关闭', () => {
-  assert.equal(load({ target: 'electron' }).electron.chinaMirrors, true);
+test('Electron 在 CI 默认使用官方源，本地默认启用国内镜像，允许显式覆盖', () => {
+  assert.equal(load({ target: 'electron', chinaMirrors: true }).electron.chinaMirrors, true);
   assert.equal(load({ target: 'electron', chinaMirrors: false }).electron.chinaMirrors, false);
-  const result = cli('doctor', '--target=electron', '--no-cn-mirrors', '--json');
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(JSON.parse(result.stdout).config.electron.chinaMirrors, false);
+  const supported = process.platform === 'win32' && process.arch === 'x64';
+  function mirrors(CI, ...args) {
+    const result = cliWithEnv({ CI }, 'doctor', '--target=electron', '--json', ...args);
+    assert.equal(result.status, supported ? 0 : 1, result.stderr || result.stdout);
+    const { checks, config } = JSON.parse(result.stdout);
+    assert.deepEqual(
+      checks.filter((check) => check.status === 'error').map((check) => check.id),
+      supported ? [] : ['WINDOWS_REQUIRED'],
+    );
+    return config.electron.chinaMirrors;
+  }
+  assert.equal(mirrors('true'), false);
+  assert.equal(mirrors(undefined), true);
+  assert.equal(mirrors(undefined, '--no-cn-mirrors'), false);
 });
 
 test('静态 JS 仅改变 Web 交付，原生宿主仍使用共享基础包', () => {

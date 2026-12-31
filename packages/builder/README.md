@@ -26,7 +26,7 @@ Android 调试包使用 `npm run builder -- build --target android --variant deb
 
 默认配置为仓库根目录的 `openvn.build.json`。用 `--config` 指定其他配置文件。输入、输出目录相对于配置文件所在位置解析。用 `--game-dir` 替换整份作品，用 `--output-dir` 指定独立输出目录。工程和网站的 archive 开关默认开启。
 
-Electron 默认启用国内下载镜像。`electron.chinaMirrors` 默认为 `true`，使用 npmmirror 下载 Electron 和 electron-builder 构建工具。网络环境适合官方源时，可在 `openvn.build.json` 中设置为 `false`，或在单次命令追加 `--no-cn-mirrors`。设置 `ELECTRON_MIRROR` 或 `ELECTRON_BUILDER_BINARIES_MIRROR` 可分别替换对应镜像地址。
+Electron 和 electron-builder 构建工具在 CI 中默认从官方源下载。本地构建（`CI` 未设置、为空或为 `false`）默认使用 npmmirror。可在 `openvn.build.json` 中将 `electron.chinaMirrors` 设为 `true` 或 `false` 覆盖默认值，或在单次命令追加 `--no-cn-mirrors` 关闭镜像。启用镜像时，设置 `ELECTRON_MIRROR` 或 `ELECTRON_BUILDER_BINARIES_MIRROR` 可分别替换对应镜像地址。
 
 ## 离线 Web 与静态 JS 分包
 

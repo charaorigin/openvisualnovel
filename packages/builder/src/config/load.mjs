@@ -20,7 +20,7 @@ const defaults = {
   singleHtml: { ui: 'react', stage: 'pixi', archive: false },
   web: { base: './', archive: true, staticJs: false },
   android: { variant: 'debug', versionCode: 1 },
-  electron: { platform: 'win32', arch: 'x64', format: 'nsis', chinaMirrors: true },
+  electron: { platform: 'win32', arch: 'x64', format: 'nsis' },
 };
 
 function validateConfig(data) {
@@ -71,6 +71,7 @@ export function load(options = {}) {
   if (options.staticJs !== undefined) {
     config.web.staticJs = options.staticJs;
   }
+  config.electron.chinaMirrors ??= !process.env.CI || process.env.CI === 'false';
   if (options.chinaMirrors !== undefined) {
     config.electron.chinaMirrors = options.chinaMirrors;
   }
