@@ -1,0 +1,63 @@
+{
+  "name": "@charaorigin/openvn-react",
+  "version": "1.0.0",
+  "private": true,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "type": "module",
+  "license": "MPL-2.0",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./pixi": {
+      "types": "./dist/pixi/index.d.ts",
+      "default": "./dist/pixi/index.js"
+    },
+    "./screens": {
+      "types": "./dist/screens/index.d.ts",
+      "default": "./dist/screens/index.js"
+    },
+    "./legacy": {
+      "types": "./dist/legacy/index.d.ts",
+      "default": "./dist/legacy/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "host": "vite --host 127.0.0.1 --strictPort",
+    "build": "tsc && node scripts/styles.mjs",
+    "typecheck": "npm run build && tsc --noEmit -p tsconfig.test.json",
+    "test": "npm run build && vitest run test/unit test/component --environment jsdom",
+    "test:browser": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "@emotion/css": "^11.11.2",
+    "@icon-park/react": "^1.4.2",
+    "pixi.js": "^6.3.0"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@playwright/test": "1.58.2",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "jsdom": "^26.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  }
+}

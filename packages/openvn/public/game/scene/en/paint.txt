@@ -1,0 +1,17 @@
+changeFigure:none -id=shen -next;
+changeBg:paint.webp -duration=450 -next;
+unlockCg:paint.webp -name=paint -series=lighthouse;
+:I borrow Shen's paints. The tower leans an inch. A drop of water turns the moon into an egg yolk.;
+Shen:For me? Including all one hundred and eight crooked steps on the back?;
+Me:Yes. You're always on nights. I wanted you to see how bright this window is from the water.;
+:He holds it to the lamp. The steps show through the paper, climbing all the way to the moon.;
+Shen:Can I hang it in the stairwell? Halfway up, I'm always tempted to take a break.;
+Me:Step fifty-four, then.;
+Shen:There's already a picture on fifty-four.;
+:I follow him down. On the wall at step fifty-four there's a crayon drawing. Five stick figures huddled under a lamp.;
+:In the corner, a star with only four points.;
+Me:You kept this one too. How about another every year?;
+Shen:One a year? You'll be a hundred and twenty-nine before we're done.;
+Me:One a week, then. Starting tomorrow, you pick the colors.;
+:Shen laughs and pins the new one to step fifty-five. For once I wish the stairs would last a little longer.;
+end;

@@ -1,0 +1,15 @@
+---
+title: "LLM 文档入口"
+description: "OpenVN 文档的 LLM 索引和完整 Markdown 文档。"
+---
+
+import { withBase } from '@rspress/core/runtime'
+
+# LLM 文档入口
+
+OpenVN 文档站为大语言模型提供以下文档文件：
+
+- <a className="rp-link" href={withBase('/llms.txt')}>llms.txt</a>：文档主题索引，适合先查找相关章节。
+- <a className="rp-link" href={withBase('/llms-full.txt')}>llms-full.txt</a>：合并后的完整文档，适合整体检索。
+
+你也可以在具体文档页面使用右侧的 Markdown 操作获取单篇内容。请优先让 LLM 阅读与当前任务相关的章节，并以仓库代码和文档中的 API 为准。

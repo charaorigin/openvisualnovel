@@ -1,0 +1,3672 @@
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;
+; OpenVN 引擎会默认读取 start.txt 作为初始场景，因此请不要删除，并在初始场景内跳转到其他场景
+bgm:s_Title.mp3;
+unlockBgm:s_Title.mp3 -name=雲を追いかけて;
+intro:你好|欢迎来到 OpenVN 的世界;
+changeBg:bg.webp -next;
+unlockCg:bg.webp -name=良夜; // 解锁CG并赋予名称
+changeFigure:stand.webp -left -next;
+setAnimation:enter-from-left -target=fig-left -next;
+OpenVN:欢迎使用 OpenVN。今天我们来写一封寄往灯塔的信。 -v1.wav;
+changeFigure:stand2.webp -right -next;
+先把信纸摊开，写上收信人的名字。 -v2.wav;
+如果不知道地址，就画下你记得的海岸线。 -v3.wav;
+setAnimation:move-front-and-back -target=fig-left -next;
+还记得码头边那座白色的小屋吗？ -v4.wav;
+changeFigure:none -right -next;
+setAnimation:l2c -target=fig-left -next;
+那是镇上最后一家邮局，每天只收两次信。 -v5.wav;
+pixiInit;
+pixiPerform:snow;
+第一趟邮船出发时，海面上还飘着雪。 -v6.wav;
+第二趟船要等到日落才开。 -v7.wav;
+你想把信交给谁？ -v8.wav;
+pixiInit;
+choose:清晨的邮差:choose1|傍晚的守塔人:choose2;
+
+;分支1
+label:choose1;
+清早的邮差已经在门外等了。 -v9.wav;
+他摘下手套，从包里取出一张蓝色的邮票。 -v10.wav;
+邮票上的灯塔只有指甲盖那么大。 -v11.wav;
+我把它贴在信封右上角，目送邮船离开码头。 -v12.wav;
+jumpLabel:end;
+
+;分支2
+label:choose2;
+傍晚，守塔人摇着一条小船靠岸。 -v13.wav;
+他把我的信收进了防水的铁盒。 -v14.wav;
+盒盖上刻着一排小小的星星。 -v15.wav;
+「每送到一封信，我就在这里刻一颗。」他说。 -v16.wav;
+
+;结束分支
+label:end;
+夜幕落下，海对岸亮起了灯。 -v17.wav;
+我数了数，三下短的，一下长的。 -v18.wav;
+是小时候约好的回信暗号。 -v19.wav;
+setTempAnimation:[{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+窗台上的风铃也跟着响了几声。 -v20.wav;
+我翻开笔记本，在今天的日期旁画了一颗星。 -v21.wav;
+明天还会有船靠岸。 -v22.wav;
+下一封信，就写给明年的自己吧。 -v23.wav;
+end;

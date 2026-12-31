@@ -1,0 +1,20 @@
+{
+  "name": "@charaorigin/openvn-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "npm run build && node scripts/prepare-llms-dev.mjs",
+    "dev": "rspress dev",
+    "build": "rspress build",
+    "postbuild": "node scripts/ensure-llms-utf8.mjs",
+    "preview": "rspress preview"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@rspress/core": "2.2.1",
+    "mdast-util-from-markdown": "^2.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "unist-util-visit": "^5.2.0"
+  }
+}

@@ -1,0 +1,14 @@
+.ovn {
+  --ovn-ink: #203039;
+  --ovn-muted: #526570;
+  --ovn-accent: #ffffff2e;
+  --ovn-glass: rgb(10 11 16 / 62%);
+  --ovn-glass-ink: #fff;
+  --ovn-surface: #fffdf7;
+  --ovn-edge: #ffffff30;
+  --ovn-font: system-ui, sans-serif;
+  --ovn-text-size: 1.125rem;
+  font-family: var(--ovn-font);
+  color: var(--ovn-ink);
+  background: var(--ovn-surface);
+}

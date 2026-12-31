@@ -1,0 +1,25 @@
+{
+  "title": "OpenVN 可编辑工程",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engineVersion",
+    "parserVersion",
+    "templateVersion",
+    "gameDir",
+    "entry",
+    "indexDir",
+    "indexSchemaVersion"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "engineVersion": { "type": "string", "minLength": 1 },
+    "parserVersion": { "type": "string", "minLength": 1 },
+    "templateVersion": { "type": "string", "minLength": 1 },
+    "gameDir": { "const": "packages/openvn/public/game" },
+    "entry": { "const": "scene/start.txt" },
+    "indexDir": { "const": ".openvn/index" },
+    "indexSchemaVersion": { "const": 1 }
+  }
+}

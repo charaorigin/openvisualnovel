@@ -1,0 +1,16 @@
+changeFigure:none -id=shen -next;
+changeBg:boat.webp -duration=450 -next;
+unlockCg:boat.webp -name=boat -series=lighthouse;
+:At daybreak I launch a paper boat with a blue star. Before the ferry sounds its horn, the little bow turns seaward.;
+Lin:After all that work delivering your letter, you're letting it get away?;
+Me:The original's in my pocket. This is a draft for the next time I'm scared to come back.;
+Letter:Take the first ferry. Sit on the right and you'll see the lighthouse seven minutes sooner.;
+Letter:No presents required. If you absolutely must, bring two tubes of ocean blue.;
+Lin:No ten-year wait this time?;
+Me:I want to paint my way along the coast. I'll send Ahe a postcard from every stop.;
+Lin:Postage is expensive. You'll have to settle your bill in person every month.;
+:She finds a date stamp, dials it forward one month, and stamps my return ticket.;
+:A long fishing net scoops up the boat. Jo pokes her head out from under the pier.;
+Jo:This one stayed afloat! Put some sweets in it next time!;
+:For once I don't hide below deck. I stand and wave until the island is a little blue star again.;
+end;

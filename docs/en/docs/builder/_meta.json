@@ -1,0 +1,7 @@
+[
+  {"type":"file","name":"README","label":"Builder · Validation and distribution"},
+  {"type":"section-header","label":"CLI commands"},
+  "doctor",
+  "inspect",
+  "build"
+]

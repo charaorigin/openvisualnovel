@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "openvn.engine",
+  "name": "OpenVN",
+  "version": "1.0.0",
+  "type": "custom",
+  "openvnVersion": "1.0.0",
+  "description": "用文本脚本创作并在浏览器中运行视觉小说",
+  "descriptions": {
+    "en": "Write visual novels with text scripts and run them in a browser.",
+    "ja": "テキストで物語を書き、ブラウザーで遊べるノベルゲームを制作できます。",
+    "ko": "텍스트로 비주얼 노벨을 작성하고 브라우저에서 실행하세요.",
+    "fr": "Créez des visual novels avec des scripts et jouez dans votre navigateur."
+  },
+  "maintainer": {},
+  "license": "MPL-2.0",
+  "icon": "icons/icon-512.png",
+  "urls": {}
+}

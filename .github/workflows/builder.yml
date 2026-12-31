@@ -1,0 +1,216 @@
+name: Builder validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Build signed Android APK
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run parser:build
+      - run: npm test
+      - run: npm run builder:test
+
+  source-web:
+    needs: check
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run parser:build
+      - id: build
+        run: node packages/builder/bin/ci.mjs source-web
+      - run: node node_modules/playwright/cli.js install --with-deps chromium
+      - run: node packages/builder/test/e2e/web-preview.mjs "${{ steps.build.outputs.directory }}"
+      - run: npm run test:project --workspace ./packages/builder
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.build.outputs.directory != ''
+        with:
+          name: builder-source-web
+          path: |
+            ${{ steps.build.outputs.directory }}/*.zip
+            ${{ steps.build.outputs.directory }}/*.json
+            ${{ steps.build.outputs.directory }}/checksums.sha256
+
+  desktop:
+    needs: source-web
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run parser:build
+      - uses: actions/download-artifact@v4
+        with:
+          name: builder-source-web
+          path: incoming
+      - id: build
+        env:
+          BASE_DIGEST: ${{ needs.source-web.outputs.digest }}
+        run: node packages/builder/bin/ci.mjs desktop
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.build.outputs.directory != ''
+        with:
+          name: builder-desktop
+          path: ${{ steps.build.outputs.directory }}
+          include-hidden-files: true
+
+  android-debug:
+    needs: source-web
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run parser:build
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: actions/download-artifact@v4
+        with:
+          name: builder-source-web
+          path: incoming
+      - id: build
+        env:
+          BASE_DIGEST: ${{ needs.source-web.outputs.digest }}
+        run: node packages/builder/bin/ci.mjs android-debug
+      - name: Boot Android and check launcher
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OUTPUT: ${{ steps.build.outputs.directory }}
+        with:
+          api-level: 35
+          arch: x86_64
+          script: bash packages/builder/test/e2e/android-smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.build.outputs.directory != ''
+        with:
+          name: builder-android-debug
+          path: ${{ steps.build.outputs.directory }}
+          include-hidden-files: true
+
+  android-release:
+    needs: source-web
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release
+    runs-on: ubuntu-latest
+    environment: android-release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run parser:build
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: actions/download-artifact@v4
+        with:
+          name: builder-source-web
+          path: incoming
+      - id: build
+        env:
+          BASE_DIGEST: ${{ needs.source-web.outputs.digest }}
+          KEYSTORE_BASE64: ${{ secrets.OPENVN_KEYSTORE_BASE64 }}
+          OPENVN_ALIAS: ${{ secrets.OPENVN_ALIAS }}
+          OPENVN_STORE_PASSWORD: ${{ secrets.OPENVN_STORE_PASSWORD }}
+          OPENVN_KEY_PASSWORD: ${{ secrets.OPENVN_KEY_PASSWORD }}
+          OPENVN_CERT_SHA256: ${{ vars.OPENVN_CERT_SHA256 }}
+          OPENVN_PREVIOUS_CODE: ${{ vars.OPENVN_PREVIOUS_CODE }}
+        run: |
+          umask 077
+          export OPENVN_KEYSTORE="$(mktemp)"
+          trap 'rm -f "$OPENVN_KEYSTORE"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$OPENVN_KEYSTORE"
+          unset KEYSTORE_BASE64
+          node packages/builder/bin/ci.mjs android-release
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.build.outputs.directory != ''
+        with:
+          name: builder-android-release
+          path: ${{ steps.build.outputs.directory }}
+          include-hidden-files: true
+
+  collect:
+    needs: [check, source-web, desktop, android-debug, android-release]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run parser:build
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: builder-*
+          path: incoming
+      - if: always()
+        env:
+          NATIVE: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
+          RELEASE: ${{ inputs.release }}
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jobs=(source-web)
+          if [[ "$NATIVE" == true ]]; then
+            jobs+=(desktop android-debug)
+            if [[ "$RELEASE" == true ]]; then jobs+=(android-release); fi
+          fi
+          node packages/builder/bin/ci.mjs collect "${jobs[@]}"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: builder-summary
+          path: summary.json

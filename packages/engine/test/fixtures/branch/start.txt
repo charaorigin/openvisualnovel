@@ -1,0 +1,9 @@
+灯塔:山那边亮起一盏灯。
+choose:用手电回应:signal|去山坡上找她:hill -next;
+label:signal;
+:我照着节奏闪了四下。对面又亮了两下。这回我读懂了，“到家了”。
+jumpLabel:finish;
+label:hill;
+:我跑到坡顶，发现姐姐正提着灯，给晚归的人照路。她把另一盏递给了我。
+label:finish;
+end;

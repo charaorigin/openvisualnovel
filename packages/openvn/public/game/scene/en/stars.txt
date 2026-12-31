@@ -1,0 +1,18 @@
+changeFigure:none -id=shen -next;
+changeBg:stars.webp -duration=450 -next;
+unlockCg:stars.webp -name=stars -series=lighthouse;
+:As the last window lights up, the island becomes a sheet of deep blue paper pricked with tiny holes. Starlight spills through each one.;
+Jo:I'll cycle to the six houses in the east. Ahe, take West Street. Don't stay for supper at every house!;
+Ahe:Two at most. I swear.;
+Lin:We'll take the rest. Shen, keep watch for us from up here.;
+:The florist opens the first door. She reads, bursts out laughing and hands the card to a boy half a head taller than her.;
+Letter:When you grow up, carry that camellia upstairs for Mum. It's too heavy for her.;
+:As we leave, a pot scrapes on tiles. Then a shout. Slowly, slowly, mind the cat!;
+:Dawn breaks as we deliver number twenty-seven. Back at the tower, Shen is bent over the little desk, writing carefully.;
+Me:Give me the form. We can finally put down zero.;
+Shen:Hang on. Someone slipped this under the door.;
+:A fresh envelope, a camellia on a landing sketched on the front. Addressed to “the person who drew our map.”;
+Letter:Can you teach me to draw? I want to design Mum a house with a lift.;
+:I return the form to Lin and draw a little school desk on the envelope. First lesson tomorrow.;
+Me:Put down zero. I'll sign for this one myself.;
+end;

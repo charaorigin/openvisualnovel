@@ -1,0 +1,15 @@
+node_modules/
+doc_build/
+public/llms.txt
+public/llms-full.txt
+public/en/llms*.txt
+.rspress/
+.rspress-cache/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo

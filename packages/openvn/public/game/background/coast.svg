@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#101c3e"/><stop offset=".47" stop-color="#345786"/>
+      <stop offset=".77" stop-color="#9984a3"/><stop offset="1" stop-color="#ffb18b"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#716e96"/><stop offset=".27" stop-color="#36557d"/><stop offset="1" stop-color="#0c203d"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#ffcb98" stop-opacity="0"/><stop offset=".85" stop-color="#ffdfad" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#ffe1a8" stop-opacity=".92"/>
+    </linearGradient>
+    <linearGradient id="stone">
+      <stop stop-color="#ffe0ac"/><stop offset=".24" stop-color="#e49880"/>
+      <stop offset=".6" stop-color="#976e80"/><stop offset=".61" stop-color="#52476b"/><stop offset="1" stop-color="#292e53"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fffce3"/><stop offset=".1" stop-color="#fff6c0" stop-opacity=".87"/>
+      <stop offset=".33" stop-color="#ffc472" stop-opacity=".46"/><stop offset="1" stop-color="#ffb763" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stars" width="391" height="243" patternUnits="userSpaceOnUse" fill="#ffebca">
+      <circle cx="70" cy="141" r="1.4"/><circle cx="141" cy="30" r="1.1"/><circle cx="346" cy="80" r="1.2"/>
+      <circle cx="212" cy="167" r=".9"/><circle cx="11" cy="57" r="1.5"/><circle cx="303" cy="195" r="1.8"/>
+      <path d="M248 53l1-6 1 6 5 1-5 1-1 6-1-6-5-1z"/>
+    </pattern>
+    <pattern id="ripples" width="284" height="81" patternUnits="userSpaceOnUse" fill="#d5c5de" opacity=".35">
+      <path d="M0 18l92 1-52 1zm103 29 108 2-64 1zm118-39 38 1-26 1zM34 68l78 1-35 2zm190-11 51 1-41 1z"/>
+    </pattern>
+    <path id="pine" d="M0 0l-9 31 5-2-13 22 9-3-15 24 12-5-18 31 25-6v20h8V92l24 6-17-30 11 5L8 48l9 3L4 29l5 2z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v665H0z"/>
+  <path fill="url(#stars)" opacity=".7" d="M0 0h1600v500H0z"/>
+  <circle cx="906" cy="250" r="202" fill="url(#halo)" opacity=".36"/>
+  <circle cx="906" cy="250" r="65" fill="#ffedc8"/>
+  <path fill="#ebacc2" opacity=".33" d="M665 296l131-7 31-9 53 1 42 9 122 6zm228 28 59-7 35-1 45-9 80 18zm318-115 173-27 35 5 181-45v71z"/>
+  <path fill="#fcbdad" opacity=".38" d="M80 525l418-51 128 3 112 22 164 15zm527 39 153-12 129 4 73 10zm527-27 146-54 105-4 124-22 91 16v59z"/>
+  <path fill="#746084" d="M0 572l238 14 198 42 165-30 94 22 92 20 84-8 88-16 81 14 157-71 86 7 196-61 121 19v143H0z"/>
+  <path fill="#4c4d77" d="M0 560l178 13 200 39 129 12 71 29 80 4 134 9H0zm807 105 60-12 152-17 108-45 100 6 190-63 183-12v144z"/>
+  <path fill="url(#water)" d="M0 663h1600v337H0z"/>
+  <path fill="url(#ripples)" d="M0 666h1600v334H0z"/>
+  <path fill="#ffceab" opacity=".82" d="M0 663h1170l-440 4-350-2zm714 9 245 1-95 3zm112 8 147 2-104 3zm-43 13 196 2-75 4zm82 12 65 2-33 2zm-37 12 120 2-88 3zm32 17 80 3-114 1zm-63 18 138 1-46 3zm45 27 79 3-38 1zm16 31 106 1-134 2z"/>
+  <g fill="#ffdb9d">
+    <path d="M535 649h6v4h-6zm17 3h4v4h-4zm15-1h6v3h-6zm32 6h5v3h-5zm325-13h4v3h-4zm13 0h6v3h-6zm18-2h6v3h-6z"/>
+  </g>
+  <!-- 灯塔和临海的小屋 -->
+  <path fill="url(#beam)" d="M1168 368L296 436v218l872-268z"/>
+  <g fill="#1b294b">
+    <path fill="url(#stone)" d="M1143 412h65l23 199h-112z"/>
+    <path d="M1141 426h69l1 12h-71zm-8 71h85l2 19h-89zm-8 75h102l2 16h-106z" opacity=".66"/>
+    <path d="M1132 406h87v11h-87zm12-53h63v54h-63zm-10 0 41-26 42 26z"/>
+    <path d="M1175 330v-30m-56 107h112m-106-1v-15h100v15" stroke="#1b294b" stroke-width="4" fill="none"/>
+    <path d="M1150 360h51v32h-51zm9 94h8v18h-8zm-6 76h10v21h-10z" fill="#ffe7a7"/>
+    <path d="M1162 359v34m24-34v34" stroke="#593953" stroke-width="4"/>
+    <path d="M1223 552h97v61h-97z" fill="#a86c75"/>
+    <path d="M1205 557l36-44h71l34 45z"/>
+    <path d="M1237 568h17v19h-17zm31 0h15v19h-15z" fill="#ffce88"/>
+    <path d="M1296 496h12v29h-12z"/>
+  </g>
+  <circle fill="url(#halo)" cx="1164" cy="376" r="111"/>
+  <path fill="#27365a" d="M811 767l100-36 70-64 69-12 62-61 76 1 88 11 69-41 106-18 149-110v348z"/>
+  <g fill="#162947">
+    <use xlink:href="#pine" x="1340" y="478"/><use xlink:href="#pine" x="1380" y="439"/>
+    <use xlink:href="#pine" x="1425" y="453"/><use xlink:href="#pine" x="1460" y="410"/>
+    <use xlink:href="#pine" transform="translate(1520 341) scale(1.8)"/>
+    <use xlink:href="#pine" transform="translate(1585 278) scale(2.2)"/>
+    <path d="M1600 400l-183 132-96 42-86 79-104 15-96 74-141 36 275 22 154 22 193 70h84z"/>
+  </g>
+  <path fill="#0c1c38" d="M0 769l100 14 66 31 129 25 69 43 189 42 78 76H0zm1600-140-90 16-149 87-57 11-121 94-160 36-108 71-196 56h881z"/>
+  <path fill="#c0cbe3" opacity=".55" d="M790 773l125-4 56 9 152 8-177-4-91-7zm-559 50 94 2 49 24 115 6-113-1-58-25zm665 117 126-78 97-14-91 19z"/>
+  <g fill="none" stroke="#263153" stroke-width="3" stroke-linecap="round">
+    <path d="M927 477q9-5 20 3 7-13 20-13m5-18q7-3 15 4 6-11 13-11m-105 62q8-4 14 2 6-8 12-8"/>
+  </g>
+</svg>

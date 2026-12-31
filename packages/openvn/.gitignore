@@ -1,0 +1,11 @@
+/node_modules/
+/dist/
+/dist-ssr/
+/artifacts/
+/coverage/
+/.vite/
+/.eslintcache
+/stats.html
+
+# Author screens are source files. Generated presets live in the build workspace.
+/public/game.old/

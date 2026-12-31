@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openvn.dev/schemas/builder-report.schema.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "runId",
+    "created",
+    "finished",
+    "exitCode",
+    "product",
+    "tools",
+    "status",
+    "requested",
+    "tasks",
+    "targets",
+    "files",
+    "checksumsDigest"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "runId": { "type": "string", "minLength": 1 },
+    "created": { "type": "string", "pattern": "^[0-9T:.-]+Z$" },
+    "finished": { "type": "string", "pattern": "^[0-9T:.-]+Z$" },
+    "requested": {
+      "type": "array",
+      "items": { "enum": ["analysis", "project", "web", "single-html", "android", "electron"] },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "status": { "enum": ["succeeded", "partial", "failed", "cancelled"] },
+    "exitCode": { "type": "integer" },
+    "product": { "type": "object" },
+    "inputDigest": { "type": "string" },
+    "webDigest": { "type": "string" },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "state", "attempts"],
+        "properties": {
+          "id": { "type": "string" },
+          "state": {
+            "enum": ["pending", "running", "succeeded", "failed", "skipped", "cancelled"]
+          },
+          "attempts": { "type": "integer", "minimum": 0 },
+          "durationMs": { "type": "number", "minimum": 0 },
+          "code": { "type": "string" },
+          "message": { "type": "string" },
+          "blockedBy": { "type": "string" }
+        }
+      }
+    },
+    "tools": { "type": "array" },
+    "targets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["state", "artifacts"],
+        "properties": {
+          "state": { "enum": ["succeeded", "failed", "cancelled", "skipped"] },
+          "artifacts": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "bytes"],
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "checksumsDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

@@ -1,0 +1,7 @@
+[
+  {"type":"file","name":"README","label":"Builder · 检查与分发"},
+  {"type":"section-header","label":"CLI 命令"},
+  "doctor",
+  "inspect",
+  "build"
+]

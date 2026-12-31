@@ -1,0 +1,19 @@
+[
+  { "text": "Features", "link": "/features/", "position": "left" },
+  { "text": "Demo", "link": "/examples/", "position": "left" },
+  { "text": "Docs", "link": "/docs/", "position": "left", "activeMatch": "^/en/docs/(guide/|README|index|$)" },
+  { "text": "Scripting", "link": "/docs/script/README", "position": "left", "activeMatch": "/docs/script/" },
+  {
+    "text": "API",
+    "position": "left",
+    "items": [
+      { "text": "Engine · Story engine", "link": "/docs/engine/README" },
+      { "text": "Parser · Scripts", "link": "/docs/parser/README" },
+      { "text": "React · Components and Pixi", "link": "/docs/react/README" },
+      { "text": "UI · Native DOM", "link": "/docs/ui/README" },
+      { "text": "OpenVN · Player template", "link": "/docs/openvn/README" },
+      { "text": "Builder · Build and publish", "link": "/docs/builder/README" }
+    ]
+  },
+  { "text": "Visual Editor", "link": "https://charastudio.net", "position": "left", "rel": "noopener noreferrer" }
+]

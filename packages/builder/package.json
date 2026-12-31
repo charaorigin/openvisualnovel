@@ -1,0 +1,61 @@
+{
+  "name": "@charaorigin/openvn-builder",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./src/index.d.mts",
+        "default": "./src/index.mjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "openvn-builder": "bin/openvn-builder.mjs"
+  },
+  "scripts": {
+    "pretest": "npm run prepare:runtime --workspace @charaorigin/openvn-template",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "pretest:project": "npm run prepare:runtime --workspace @charaorigin/openvn-template",
+    "test:project": "node test/e2e/project-roundtrip.mjs",
+    "test:web": "node test/e2e/web-preview.mjs",
+    "test:static-js": "node test/e2e/static-js.mjs",
+    "test:rebuild": "node test/e2e/web-rebuild.mjs",
+    "test:web-failures": "node test/e2e/web-failures.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "@charaorigin/openvn-engine": "1.0.0"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "yazl": "^3.3.1",
+    "yauzl": "^3.2.0",
+    "@charaorigin/openvn-parser": "1.0.0"
+  },
+  "author": "Mahiru <Mahiru_@outlook.com>",
+  "license": "MPL-2.0",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "keywords": [
+    "openvn",
+    "visual-novel",
+    "builder"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "description": "Analyze and build OpenVN visual novels from the CLI or Node.js",
+  "files": [
+    "bin",
+    "schemas",
+    "src",
+    "resources",
+    "README.md",
+    "LICENSE"
+  ],
+  "types": "./src/index.d.mts"
+}

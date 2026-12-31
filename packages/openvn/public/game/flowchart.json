@@ -1,0 +1,26 @@
+{
+  "flowcharts": [
+    {
+      "id": "main",
+      "name": "灯塔来信",
+      "type": "main",
+      "nodes": [
+        { "id": "start", "type": "root", "position": { "x": 360, "y": 0 }, "data": { "label": "渡船码头", "sceneName": "start.txt", "isRoot": true } },
+        { "id": "post", "type": "chapter", "position": { "x": 360, "y": 120 }, "data": { "label": "旧邮局", "sceneName": "post.txt" } },
+        { "id": "tower", "type": "chapter", "position": { "x": 360, "y": 240 }, "data": { "label": "灯塔灯室", "sceneName": "tower.txt" } },
+        { "id": "home", "type": "branch", "position": { "x": 0, "y": 360 }, "data": { "label": "再热一碗", "sceneName": "home.txt" } },
+        { "id": "boat", "type": "branch", "position": { "x": 240, "y": 360 }, "data": { "label": "下次还要回来", "sceneName": "boat.txt" } },
+        { "id": "paint", "type": "branch", "position": { "x": 480, "y": 360 }, "data": { "label": "第五十五级", "sceneName": "paint.txt" } },
+        { "id": "stars", "type": "branch", "position": { "x": 720, "y": 360 }, "data": { "label": "整座岛的回信", "sceneName": "stars.txt" } }
+      ],
+      "edges": [
+        { "id": "start-post", "source": "start", "target": "post" },
+        { "id": "post-tower", "source": "post", "target": "tower" },
+        { "id": "tower-home", "source": "tower", "target": "home" },
+        { "id": "tower-boat", "source": "tower", "target": "boat" },
+        { "id": "tower-paint", "source": "tower", "target": "paint" },
+        { "id": "tower-stars", "source": "tower", "target": "stars" }
+      ]
+    }
+  ]
+}

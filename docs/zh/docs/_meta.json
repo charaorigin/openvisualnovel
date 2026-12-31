@@ -1,0 +1,12 @@
+[
+  { "type": "file", "name": "README", "label": "文档总览" },
+  { "type": "file", "name": "llm", "label": "LLM 文档入口" },
+  { "type": "dir", "name": "guide", "label": "入门指南", "collapsible": true },
+  { "type": "dir", "name": "script", "label": "脚本教程", "collapsed": true },
+  { "type": "dir", "name": "openvn", "label": "玩家模板", "collapsed": true },
+  { "type": "dir", "name": "engine", "label": "Engine · 剧情引擎", "collapsed": true },
+  { "type": "dir", "name": "parser", "label": "Parser · 剧本解析", "collapsed": true },
+  { "type": "dir", "name": "react", "label": "React · 组件与舞台", "collapsed": true },
+  { "type": "dir", "name": "ui", "label": "UI · 原生界面", "collapsed": true },
+  { "type": "dir", "name": "builder", "label": "Builder · 构建发布", "collapsed": true }
+]

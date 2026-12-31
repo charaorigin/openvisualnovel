@@ -1,0 +1,72 @@
+{
+  "name": "@charaorigin/openvn-template",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node scripts/prepare-public.mjs dev",
+    "build": "tsc --noEmit && node scripts/prepare-public.mjs build",
+    "preview": "vite preview",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" --fix",
+    "prepare:runtime": "npm run build --workspace @charaorigin/openvn-engine && npm run build --workspace @charaorigin/openvn-react",
+    "predev": "npm run prepare:runtime",
+    "prebuild": "npm run prepare:runtime",
+    "test": "npm run prepare:runtime && vitest run test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@charaorigin/openvn-engine": "1.0.0",
+    "@charaorigin/openvn-react": "1.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-plugin-prettier": "^4.2.1",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.7.0",
+    "lint-staged": "^12.3.7",
+    "prettier": "^2.6.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.65.0",
+    "vite": "^6.4.6",
+    "sass": "^1.49.9",
+    "vitest": "^4.1.12"
+  },
+  "templateVersion": "1.0.0",
+  "author": "Mahiru <Mahiru_@outlook.com>",
+  "license": "MPL-2.0",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "keywords": [
+    "openvn",
+    "visual-novel",
+    "engine"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "description": "OpenVN game template with prebuilt browser runtime and default screens",
+  "files": [
+    "npm",
+    "runtime",
+    "README.md",
+    "LICENSE"
+  ],
+  "types": "./npm/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./npm/index.d.mts",
+        "default": "./npm/index.mjs"
+      }
+    },
+    "./package.json": "./package.json"
+  }
+}

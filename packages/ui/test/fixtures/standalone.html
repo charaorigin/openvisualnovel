@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <title>OpenVN UI</title>
+    <link rel="stylesheet" href="../../src/styles/base.css">
+  </head>
+  <body>
+    <button id="origin">返回位置</button>
+    <main id="first" style="--ovn-ink: #123456"></main>
+    <main id="second" style="--ovn-ink: #654321"></main>
+    <script type="module">
+      import * as ui from '../../src/index.js';
+      window.ui = ui;
+      window.calls = [];
+    </script>
+  </body>
+</html>

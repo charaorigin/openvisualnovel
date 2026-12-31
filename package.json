@@ -1,0 +1,73 @@
+{
+  "name": "@charaorigin/openvn",
+  "version": "1.0.0",
+  "description": "OpenVN visual novel engine and command-line tools for creating, previewing and publishing games.",
+  "bin": {
+    "openvn": "packages/cli/bin/openvn.mjs",
+    "openvn-cli": "packages/cli/bin/openvn.mjs"
+  },
+  "files": [
+    "packages/cli/bin",
+    "packages/cli/src",
+    "packages/cli/starter",
+    "packages/cli/package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "author": "Mahiru <Mahiru_@outlook.com>",
+  "scripts": {
+    "docs:install": "cd docs && npm ci",
+    "docs:dev": "cd docs && npm run dev --",
+    "docs:build": "cd docs && npm run build",
+    "docs:preview": "cd docs && npm run preview --",
+    "cli:prepare": "node scripts/npm/stage.mjs --cli",
+    "prepack": "npm run cli:prepare",
+    "cli": "node packages/cli/bin/openvn.mjs",
+    "cli:test": "npm run test --workspace ./packages/cli",
+    "test:react-integration": "npm run build --workspace ./packages/engine && npm run build --workspace ./packages/react && playwright test --config tests/react/playwright.config.mts",
+    "dev": "npm run parser:build && npm run openvn:dev",
+    "build": "npm run parser:build && npm run openvn:build",
+    "build-ci": "npm run parser:build-ci && npm run openvn:build",
+    "preview": "npm run preview --workspace ./packages/openvn --",
+    "test": "npm run parser:test -- --run && npm test --workspace ./packages/engine && npm test --workspace ./packages/react && npm test --workspace ./packages/openvn",
+    "openvn:dev": "npm run dev --workspace ./packages/openvn",
+    "openvn:build": "npm run build --workspace ./packages/openvn",
+    "parser:test": "npm run test --workspace ./packages/parser --",
+    "parser:test-coverage": "npm run coverage --workspace ./packages/parser",
+    "parser:build": "npm run build --workspace ./packages/parser",
+    "parser:build-ci": "npm run build-ci --workspace ./packages/parser",
+    "builder": "node packages/builder/bin/openvn-builder.mjs",
+    "builder:test": "npm run test --workspace ./packages/builder",
+    "release:stage": "node scripts/npm/stage.mjs",
+    "release:pack": "node scripts/npm/pack.mjs",
+    "release:smoke": "node tests/npm/smoke.mjs",
+    "test:e2e": "npm run parser:build && playwright test --config tests/e2e/playwright.config.mts"
+  },
+  "license": "MPL-2.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "packageManager": "npm@10.9.2",
+  "overrides": {
+    "vite": "^6.4.6",
+    "cloudlogjs": {
+      "axios": "^0.36.0"
+    },
+    "unplugin-info": {
+      "simple-git": "^4.0.1"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+小林:天快黑了。;
+小雨:走哪条路？;
+choose:向左:left.txt|向右:right.txt;

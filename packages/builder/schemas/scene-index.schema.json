@@ -1,0 +1,50 @@
+{
+  "title": "OpenVN 场景索引",
+  "type": "object",
+  "required": [
+    "schemaVersion", "source", "profile", "status", "sha256",
+    "parserVersion", "parserDigest", "commandsDigest"
+  ],
+  "definitions": {
+    "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "source": { "type": "string", "pattern": "^scene/.+\\.[tT][xX][tT]$" },
+    "profile": { "const": "parser-default" },
+    "status": { "enum": ["ok", "failed"] },
+    "parserVersion": { "type": "string", "minLength": 1 },
+    "sha256": { "$ref": "#/definitions/digest" },
+    "parserDigest": { "$ref": "#/definitions/digest" },
+    "commandsDigest": { "$ref": "#/definitions/digest" },
+    "cacheKey": { "$ref": "#/definitions/digest" },
+    "sceneDigest": { "$ref": "#/definitions/digest" },
+    "scene": {
+      "type": "object",
+      "required": ["sceneName", "sceneUrl", "sentenceList", "subSceneList", "assetsList"],
+      "properties": {
+        "sceneName": { "type": "string" },
+        "sceneUrl": { "type": "string" },
+        "subSceneList": { "type": "array", "items": { "type": "string" } },
+        "assetsList": { "type": "array" },
+        "sentenceList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["command", "content", "args", "startLine", "endLine", "sentenceAssets"],
+            "properties": {
+              "command": { "type": "integer" },
+              "content": { "type": "string" },
+              "args": { "type": "array" },
+              "startLine": { "type": "integer", "minimum": 0 },
+              "endLine": { "type": "integer", "minimum": 0 },
+              "sentenceAssets": { "type": "array" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "if": { "properties": { "status": { "const": "ok" } } },
+  "then": { "required": ["cacheKey", "sceneDigest", "scene"] }
+}

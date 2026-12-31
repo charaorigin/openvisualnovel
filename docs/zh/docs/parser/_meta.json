@@ -1,0 +1,6 @@
+[
+  {"type":"file","name":"README","label":"Parser · 文本解析"},
+  {"type":"section-header","label":"API"},
+  "SceneParser",
+  "parseConfig"
+]

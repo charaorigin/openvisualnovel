@@ -1,0 +1,151 @@
+{
+  "os": "win32",
+  "arch": "x64",
+  "node": "v24.24.0",
+  "npm": "npm/10.9.2",
+  "lock": "1051c2e9e7e32f7f9c54bb66d13baa906e11a7f56e0647a39dec059648f4f9a2",
+  "engine": "1.0.0",
+  "parser": "1.0.0",
+  "templateVersion": "1.0.0",
+  "scenes": {
+    "game/scene/demo_animation.txt": "1b09cc54e66449c5c90bf5bfffaeca033d5a96f21281cc03c7fd8311e800e484",
+    "game/scene/demo_changeConfig.txt": "7f3f19128c74f58686159402d436e0b091a0ce12386730e5a3d59da1d159758b",
+    "game/scene/demo_en.txt": "0a7b5a626d4193b03beb94276c82c08cb8c4d4243e756e81c75c7956b1d7a972",
+    "game/scene/demo_escape.txt": "3d2b6c95f832ef7afe0be0866c1ad3e15c66a560e3959ddb49f2f7a566981c86",
+    "game/scene/demo_ja.txt": "94e2fbe4664edabcf7f4345840d4e489b7672a798cf9a25572bf4b5d59da1338",
+    "game/scene/demo_parallel_animation.txt": "c87cd62e4bde36b38ad8e5521b5c451343663cf08364ed8b9acf7a26627006f6",
+    "game/scene/demo_performs.txt": "a8e3973f59a241b080d30be66f1212ce6047c9d06a3423c13cb87fdcafd80dad",
+    "game/scene/demo_test_dom_control.txt": "c72ebe780583ce73e4301f8a4ddad80787f16fb5e9d2031ed2e9edf9c7dbd549",
+    "game/scene/demo_test_flow_control.txt": "f309a620abbe08e701355f87369e3b9495ef7c9d9345c320ff7610e5519e6dbb",
+    "game/scene/demo_test_flow_control_child.txt": "b92971d9f54884ef1aeec2ef8bf0f6b73629ab6314d9b1230230515ce56ce6b1",
+    "game/scene/demo_test_input_flow_control.txt": "01aa96fe4e1976b7a36164745b084e8529056d5dc22a2b83a0fb948b3cbbe4f8",
+    "game/scene/demo_test_variable_flow_control.txt": "0bcfa45bcac27d456bfc152910e115186595a7b0b74e7c34e62ccb03bbc63ce8",
+    "game/scene/demo_var.txt": "4440cd3570487f9241820ce0b78866d7069d1319681d31a61c734595d49d9ced",
+    "game/scene/demo_zh_cn.txt": "2c8a6642c2fe97c086ea2c73e2356ff2eeb2b78622993264b6484aeccb02035a",
+    "game/scene/function_test.txt": "fe24372747669aad0ffd89716198ce919688fe5656012085895104254d67ace3",
+    "game/scene/start.txt": "85f4c1bcc8ac0ff50b17aa3a3ba6cf11a4b24bb481114889bc3590dd5e18b004"
+  },
+  "changes": [],
+  "screens": [
+    {
+      "screen": "backlog",
+      "variantId": "default",
+      "entry": "index.js"
+    },
+    {
+      "screen": "bottomControlPanel",
+      "variantId": "default",
+      "entry": "index.js"
+    },
+    {
+      "screen": "choose",
+      "variantId": "default",
+      "entry": "index.js"
+    },
+    {
+      "screen": "choose",
+      "variantId": "sleek-dark",
+      "entry": "index.js"
+    },
+    {
+      "screen": "extra",
+      "variantId": "gallery-classic",
+      "entry": "index.js"
+    },
+    {
+      "screen": "extra",
+      "variantId": "split-tabs",
+      "entry": "index.js"
+    },
+    {
+      "screen": "flowchart",
+      "variantId": "default",
+      "entry": "index.js"
+    },
+    {
+      "screen": "globalDialog",
+      "variantId": "default",
+      "entry": "index.js"
+    },
+    {
+      "screen": "load",
+      "variantId": "grid-2x5",
+      "entry": "index.js"
+    },
+    {
+      "screen": "load",
+      "variantId": "list-vertical",
+      "entry": "index.js"
+    },
+    {
+      "screen": "load",
+      "variantId": "split-preview",
+      "entry": "index.js"
+    },
+    {
+      "screen": "menuPanel",
+      "variantId": "default",
+      "entry": "index.js"
+    },
+    {
+      "screen": "options",
+      "variantId": "single-scroll",
+      "entry": "index.js"
+    },
+    {
+      "screen": "options",
+      "variantId": "tabbed-classic",
+      "entry": "index.js"
+    },
+    {
+      "screen": "save",
+      "variantId": "grid-2x5",
+      "entry": "index.js"
+    },
+    {
+      "screen": "save",
+      "variantId": "list-vertical",
+      "entry": "index.js"
+    },
+    {
+      "screen": "save",
+      "variantId": "split-preview",
+      "entry": "index.js"
+    },
+    {
+      "screen": "textbox",
+      "variantId": "bare",
+      "entry": "index.js"
+    },
+    {
+      "screen": "textbox",
+      "variantId": "black",
+      "entry": "index.js"
+    },
+    {
+      "screen": "textbox",
+      "variantId": "classic",
+      "entry": "index.js"
+    },
+    {
+      "screen": "textbox",
+      "variantId": "default",
+      "entry": "index.js"
+    },
+    {
+      "screen": "title",
+      "variantId": "classic",
+      "entry": "index.js"
+    },
+    {
+      "screen": "title",
+      "variantId": "default",
+      "entry": "index.js"
+    },
+    {
+      "screen": "title",
+      "variantId": "editorial-right",
+      "entry": "index.js"
+    }
+  ]
+}

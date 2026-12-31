@@ -1,0 +1,12 @@
+{
+  "name": "openvn-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.cjs",
+  "description": "OpenVN desktop host",
+  "devDependencies": {
+    "electron": "41.0.0",
+    "electron-builder": "26.8.1",
+    "resedit": "1.7.2"
+  }
+}

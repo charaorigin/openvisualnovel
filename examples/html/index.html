@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>OpenVN · HTML 示例</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./lib/ui.css" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ovn-font: system-ui, sans-serif;
+        --ovn-ink: #fff;
+        --ovn-glass: rgb(10 11 16 / 62%);
+        --ovn-edge: #ffffff30;
+      }
+      body { margin: 0; background: #0e1d39; }
+      #game { height: 100vh; height: 100dvh; position: relative; isolation: isolate; }
+      #stage { position: absolute; inset: 0; z-index: -1; }
+      #stage::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #08132cc9, #0a193d52 40%, transparent 68%);
+      }
+      #brand {
+        position: absolute;
+        left: 5vw;
+        top: 5vh;
+        font: 600 .8rem system-ui, sans-serif;
+        letter-spacing: .13em;
+        color: white;
+        text-shadow: 0 1px 4px #0006;
+      }
+      #brand span { margin-left: 1em; opacity: .68; font-weight: 400; }
+      #title { height: 100%; }
+      #title .ovn-title { justify-content: start; padding-left: 12vw; }
+      #title h1, #ending h2 {
+        font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+        text-shadow: 0 4px 22px #08091099;
+      }
+      #title h1:lang(zh)::after {
+        content: "LETTERS FROM THE LIGHTHOUSE";
+        display: block;
+        font: 500 clamp(.57rem, .94vw, .87rem) system-ui, sans-serif;
+        letter-spacing: .25em;
+        margin-top: 1.3em;
+        color: #ffffffdc;
+      }
+      #title h1:lang(en) {
+        max-width: min(8.5em, 90vw);
+        font-size: clamp(2.15rem, 4.9vw, 5.5rem);
+        line-height: 1.08;
+        letter-spacing: .015em;
+      }
+      #language {
+        position: absolute;
+        right: max(5vw, env(safe-area-inset-right));
+        top: max(4vh, env(safe-area-inset-top));
+        display: flex;
+        gap: .5rem;
+        font: .9rem system-ui, sans-serif;
+      }
+      .ovn-dialog > h2 { font-size: 1.1rem; margin: 0.25rem 0 1rem; }
+      .ovn-dialog > button + button { margin-inline-start: 0.625rem; }
+      #saves, #panel { width: min(92vw, 54rem); }
+      #panel[data-kind="options"] { width: min(92vw, 30rem); }
+      #saves[open] { display: flex; flex-direction: column; }
+      dialog header { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+      dialog h2 { margin: 0; font-weight: 550; font-size: 1.3rem; }
+      dialog header button { border-radius: 2rem; }
+      #saveStatus, #panelHint { margin: .65rem 0; font-size: .9rem; color: #ffffffc9; }
+      #panelHint:empty { display: none; }
+      #slots, #slots section { display: flex; flex-direction: column; min-height: 0; }
+      #saves .ovn-slots { overflow-y: auto; padding: .4rem; }
+      #saves .ovn-slots button {
+        min-height: 6.6rem;
+        grid-template-columns: 5.25rem minmax(0, 1fr);
+        align-items: center;
+        padding: .8rem;
+      }
+      #saves .ovn-slots strong { font: 600 1rem system-ui; }
+      #saves .ovn-slots img { width: 100%; }
+      #saves .ovn-slots span { overflow-wrap: anywhere; line-height: 1.5; }
+      #saves .ovn-slots time { grid-column: 2; font: .78rem system-ui; opacity: .8; }
+      #saves .ovn-tabs { flex-shrink: 0; align-items: center; padding-bottom: 0; }
+      #saves [role="alert"]:empty { display: none; }
+      #saves [role="alert"] { color: #ffbbab; overflow-wrap: anywhere; }
+      #story, #ending {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 12vh 4vw 6vh;
+        overflow: auto;
+      }
+      #story {
+        justify-content: safe end;
+        padding: 0;
+        --ovn-font: system-ui, sans-serif;
+        font-family: var(--ovn-font);
+        --ovn-text-size: calc(1.125rem * var(--text-scale, 1));
+      }
+      #choices { margin: auto; width: min(28rem, 90%); }
+      #textbox, #controls { width: 100%; }
+      #notice {
+        position: absolute;
+        top: 12vh;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--ovn-glass);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        padding: .6rem 1rem;
+        border-radius: 1rem;
+        text-align: center;
+      }
+      #notice:empty { display: none; }
+      #game:has(#title[hidden]) #stage::after {
+        background: linear-gradient(#06132b55, transparent 21%, transparent 62%, #06132b99);
+      }
+      #game:has(#story:not([hidden])) #brand { display: none; }
+      #chapter {
+        position: absolute;
+        left: max(1rem, env(safe-area-inset-left));
+        top: max(1rem, env(safe-area-inset-top));
+        padding: .6em 1em;
+        color: white;
+        background: var(--ovn-glass, rgb(10 11 16 / 62%));
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        border-radius: 2em;
+        font-size: .875rem;
+      }
+      #story:has(.ovn-toggle[aria-expanded="true"]) #chapter { visibility: hidden; }
+      #ending {
+        justify-content: safe center;
+        gap: 1em;
+        background: #08091059;
+        text-shadow: 0 3px 15px #031027;
+      }
+      #ending button { width: min(16rem, 75vw); border-radius: 2rem; }
+      #ending h2 { font-size: clamp(1.75rem, 4.5vw, 4.7rem); margin: 0 0 .35em; text-align: center; }
+      #ending small { letter-spacing: .22em; }
+      #panelContent { max-height: 62dvh; overflow: auto; }
+      #panel[data-kind="backlog"] button { text-align: left; line-height: 1.7; }
+      #panel[data-kind="extra"] .ovn-collection { grid-template-columns: repeat(auto-fit,minmax(min(11rem,100%),1fr)); }
+      #preview { display: block; margin: auto; width: 100%; max-height: 47dvh; object-fit: contain; }
+      @media (orientation: portrait) {
+        #game:has(#title:not([hidden])) .ovn-background img { object-position: 83% 50%; }
+        #choices { margin-bottom: 1vh; }
+        #game:has(.ovn-figure[data-side]) #choices {
+          margin: max(7rem, 14dvh) auto auto;
+        }
+        #stage::after { background: linear-gradient(transparent 32%, #08132cc9 74%); }
+        #title .ovn-title { place-content: safe center; padding: 4vw; }
+        #brand span { display: none; }
+        #saves .ovn-slots button { min-height: 4rem; }
+      }
+      @media (orientation: portrait) and (max-height: 780px), (orientation: portrait) and (min-aspect-ratio: 3/5) {
+        #game:has(.ovn-figure[data-side]) #choices {
+          width: min(28rem, calc(100% - 5.5rem));
+          margin: max(1rem, env(safe-area-inset-top)) auto auto 1rem;
+        }
+        #game:has(.ovn-figure[data-side]) #story:has(#choices:not([hidden])) #chapter { display: none; }
+      }
+      @media (max-height: 480px) and (orientation: landscape) {
+        #brand { display: none; }
+        #title h1 { margin-bottom: .4em; }
+        #title h1:lang(zh)::after { display: none; }
+        #title h1:lang(en) { font-size: 1.75rem; max-width: 70vw; }
+        #title .ovn-title { padding-left: 5vw; }
+        #story:has(#choices:not([hidden])) #textbox { display: none; }
+        #choices { width: min(24rem, 43%); }
+        #story:has(#choices:not([hidden])) #chapter { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="game" data-openvn>
+      <div id="stage" aria-hidden="true"></div>
+      <div id="loading" style="height: 100%">正在准备引擎…</div>
+      <div id="brand">OpenVN <span>HTML 示例</span></div>
+      <div id="title" hidden>
+        <div id="language"></div>
+      </div>
+      <section id="story" hidden>
+        <div id="chapter"></div>
+        <div id="choices"></div>
+        <div id="textbox"></div>
+        <div id="controls"></div>
+      </section>
+      <section id="ending" hidden>
+        <small></small>
+        <h2>故事结束</h2>
+        <button id="load">读取</button>
+        <button id="gallery">鉴赏</button>
+        <button id="restart">返回标题</button>
+      </section>
+      <dialog id="panel" class="ovn-dialog" data-openvn aria-labelledby="panelHeading">
+        <header><h2 id="panelHeading"></h2><button id="closePanel" autofocus>关闭</button></header>
+        <p id="panelHint"></p>
+        <img id="preview" hidden alt="" />
+        <div id="panelContent"></div>
+      </dialog>
+      <dialog id="saves" class="ovn-dialog" data-openvn aria-labelledby="saveHeading">
+        <header>
+          <h2 id="saveHeading"></h2>
+          <button id="closeSaves" autofocus>关闭</button>
+        </header>
+        <p id="saveStatus" role="status"></p>
+        <div id="slots"></div>
+      </dialog>
+      <div id="notice" role="status"></div>
+    </main>
+
+    <script type="module">
+      import { createEngine, createBrowserResources, indexedStorage } from './lib/engine.js';
+      import {
+        createLanguageSelector, createDomStage, createLoading, createTitle, createTextbox, createChoices,
+        createSaveController, createSaveSlots, createBacklog, createFlowchart, createExtra,
+        createBottomControlPanel, createOptions, createGlobalDialog,
+      } from './lib/ui.js';
+
+      const byId = (id) => document.getElementById(id);
+      const notice = byId('notice');
+      const saves = byId('saves');
+      const pageSize = 6;
+      let latestSlot;
+      let closeSaves;
+
+      // 可用语言、显示名称和剧本子目录由作品决定。未指定 sceneDir 时直接使用 scene/。
+      const languages = [
+        { code: 'zh-CN', label: '简体中文' },
+        { code: 'en', label: 'English', sceneDir: 'en' },
+      ];
+      const messages = {
+        'zh-CN': {
+          nodes: ['渡船码头', '旧邮局', '灯塔灯室'], titles: ['再热一碗', '下次还要回来', '第五十五级', '整座岛的回信'],
+          labels: { extra: '回忆鉴赏', flowchart: '章节', backlog: '回看', options: '设置' },
+          fontSize: '对白字号',
+          hints: { backlog: '选择一句对白回到当时，之后的进度会被替换。', flowchart: '选择已解锁的章节，回到该章开头。', extra: '完成不同路线，收集结局插画。' },
+          quick: '已快速保存', missing: '暂无快速存档', brand: 'HTML 示例', ending: '故事结束', restart: '返回标题',
+          save: '保存', load: '读取', close: '关闭', retry: '重试', cancel: '取消',
+          saveHeading: '保存进度', loadHeading: '读取存档', saved: '已保存到档位 ',
+          saveHint: '选择要保存的档位', loadHint: '选择要读取的档位', busy: '处理中…',
+          failed: '操作失败，请重试', empty: '本页暂无存档', overwrite: '覆盖这个档位的存档？',
+          phases: {
+            idle: '准备中', manifest: '读取清单', cache: '检查缓存', download: '下载资源',
+            verify: '校验资源', unpack: '解压资源', mount: '挂载资源', initialize: '初始化',
+            cancelled: '已取消', error: '加载失败', ready: '就绪',
+          },
+        },
+        en: {
+          nodes: ['Ferry pier', 'Post office', 'Lantern room'], titles: ['Another Bowl', 'Until Next Time', 'Step Fifty-Five', 'An Island Replies'],
+          labels: { extra: 'Gallery', flowchart: 'Chapters', backlog: 'History', options: 'Settings' },
+          fontSize: 'Dialogue size',
+          hints: { backlog: 'Select a line to rewind. Later progress will be replaced.', flowchart: 'Select an unlocked chapter to return to its beginning.', extra: 'Explore different routes to collect ending illustrations.' },
+          quick: 'Quick save complete', missing: 'No quick save yet', title: 'Letters from the Lighthouse', brand: 'HTML Demo', ending: 'The End',
+          restart: 'Back to title', save: 'Save', load: 'Load', close: 'Close',
+          retry: 'Retry', cancel: 'Cancel', saveHeading: 'Save game', loadHeading: 'Load game',
+          saved: 'Saved to slot ', saveHint: 'Choose a slot to save your progress',
+          loadHint: 'Choose a save to load', busy: 'Working…', failed: 'Please try again',
+          empty: 'No saves on this page', overwrite: 'Overwrite this save?',
+          phases: {
+            idle: 'Preparing', manifest: 'Reading manifest', cache: 'Checking cache',
+            download: 'Downloading', verify: 'Verifying', unpack: 'Unpacking', mount: 'Mounting',
+            initialize: 'Initializing', cancelled: 'Cancelled', error: 'Loading failed', ready: 'Ready',
+          },
+        },
+      };
+      const preference = 'openvn.html.lighthouse.language';
+      function preferredLanguage() {
+        try {
+          const saved = localStorage.getItem(preference);
+          if (languages.some(({ code }) => code === saved)) return saved;
+        } catch { /* 禁用本地存储时仍可在本次会话中切换。 */ }
+        return languages[0].code;
+      }
+
+      // 1. 创建会话。引擎负责下载、校验和解压资源包。
+      let language = preferredLanguage();
+      let words = messages[language];
+      document.documentElement.lang = language;
+      const endings = ['home', 'boat', 'paint', 'stars'];
+      const chapters = ['start', 'post', 'tower'].map(node => ({ chart: 'lighthouse', node, scene: node + '.txt' }));
+      const stage = createDomStage(() => engine.resources);
+      const detach = stage.mount(byId('stage'));
+      const engine = createEngine({
+        languages,
+        language,
+        source: createBrowserResources({
+          gameId: 'openvn.html.lighthouse',
+          manifestUrl: './content/manifest.json',
+        }),
+        storage: indexedStorage(),
+        stage: stage.driver,
+        thumbnail: stage.thumbnail,
+        textDelay: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 32,
+        flowchart: chapters,
+        autoDelay: 3200,
+        onOptionsChanged: applyOptions,
+        async prepareTitle(catalog, task) {
+          const config = engine.getPlayerData().globalGameVar;
+          task.onCancel(stage.clearTitle);
+          await stage.showTitle(catalog, config.Title_img);
+          task.assertCurrent();
+        },
+      });
+
+      function applyOptions() {
+        const { fontSize = 100 } = engine.getPlayerData().optionData;
+        byId('story').style.setProperty('--text-scale', String(fontSize / 100));
+      }
+
+      // 2. 先挂载 Loading。下载完成后还有解压、挂载和初始化，只有 ready 才能操作。
+      const boot = engine.bootState;
+      const loadingRoot = byId('loading');
+      loadingRoot.replaceChildren();
+      const loading = createLoading(loadingRoot, {
+        retry: () => boot.retry().catch(console.warn),
+        cancel: boot.cancel,
+      });
+
+      function renderBoot() {
+        const state = boot.getSnapshot();
+        const { phase, error } = state;
+        const { phases } = words;
+        loading.update({
+          ...state,
+          message: error ? phases[error.at] + ' · ' + error.message : phases[phase],
+          canRetry: phase === 'cancelled' || error?.retryable,
+          canCancel: phase !== 'idle',
+          retryLabel: words.retry,
+          cancelLabel: words.cancel,
+        });
+        loadingRoot.hidden = phase === 'ready';
+        if (phase === 'ready') {
+          applyOptions();
+          renderLabels(engine.getSnapshot().language);
+          renderGame();
+          run(refreshSaves);
+        }
+      }
+
+      // 3. 组件只转发操作。选择时同时提交请求 ID 和选项 ID，防止旧按钮重复提交。
+      const selector = createLanguageSelector(byId('language'), {
+        setLanguage: (code) => run(() => switchLanguage(code)),
+      });
+
+      async function switchLanguage(code) {
+        try {
+          await engine.setLanguage(code);
+        } catch (error) {
+          renderGame(); // 恢复选择器原来的值。
+          throw error;
+        }
+        try {
+          localStorage.setItem(preference, engine.getSnapshot().language);
+        } catch { /* 本次会话的语言切换仍然生效。 */ }
+      }
+
+      function renderLabels(code) {
+        language = code;
+        words = messages[code];
+        document.documentElement.lang = code;
+        document.title = words.title ?? engine.getPlayerData().globalGameVar.Game_name;
+        document.querySelector('#brand span').textContent = words.brand;
+        document.querySelector('#ending h2').textContent = words.ending;
+        byId('gallery').textContent = words.labels.extra;
+        byId('closePanel').textContent = words.close;
+        byId('restart').textContent = words.restart;
+        byId('load').textContent = words.load;
+        byId('closeSaves').textContent = words.close;
+      }
+
+      const title = createTitle(byId('title'), {
+        start: () => run(engine.start),
+        resume: () => run(() => engine.load(latestSlot)),
+        open: openPanel,
+      });
+      const textbox = createTextbox(byId('textbox'), { advance: engine.advance });
+      const choices = createChoices(byId('choices'), { choose: engine.choose });
+      const controls = createBottomControlPanel(byId('controls'), {
+        open: openPanel, setAuto: engine.setAuto, setFast: engine.setFast,
+        advance: engine.advance,
+        previous: () => run(() => {
+          const { backlogLength, choice } = engine.getSnapshot();
+          return engine.rewind(backlogLength - (choice ? 1 : 2));
+        }),
+        quickSave: () => run(async () => {
+          await engine.quickSave();
+          notice.textContent = words.quick;
+        }),
+        quickLoad: () => run(async () => {
+          pausePlayback();
+          try { await engine.quickLoad(); }
+          catch (error) {
+            if (error.code !== 'INVALID_SAVE') throw error;
+            notice.textContent = words.missing;
+          }
+        }),
+      });
+
+      function pausePlayback() {
+        engine.setAuto(false);
+        engine.setFast(false);
+      }
+
+      const panel = byId('panel');
+      const preview = byId('preview');
+      const content = byId('panelContent');
+      let panelView;
+
+      function closePanel() {
+        panelView?.destroy();
+        panelView = undefined;
+        content.replaceChildren();
+        panel.close();
+      }
+
+      function restore(operation) {
+        closePanel();
+        run(operation);
+      }
+
+      function previewCg(item) {
+        const lease = engine.resources.acquireUrl(item.url);
+        preview.src = lease.url;
+        preview.alt = item.name;
+        preview.hidden = false;
+        return () => {
+          preview.hidden = true;
+          preview.removeAttribute('src');
+          lease.release();
+        };
+      }
+
+      function openPanel(key) {
+        if (key === 'load' || key === 'save') return openSaves(key);
+        pausePlayback();
+        panel.dataset.kind = key;
+        byId('panelHeading').textContent = words.labels[key];
+        byId('panelHint').textContent = words.hints[key] ?? '';
+        const locale = { language, labels: words.labels };
+        panel.showModal();
+        if (key === 'options') {
+          panelView = createOptions(content, {
+            change: (key, value) => run(() => engine.updateOptions({ [key]: value })),
+          });
+          panelView.update({
+            settings: [{ key: 'fontSize', label: words.fontSize, min: 75, max: 150, initial: 100 }],
+            values: engine.getPlayerData().optionData,
+          });
+        } else if (key === 'backlog') {
+          panelView = createBacklog(content, {
+            rewind: index => restore(() => engine.rewind(index)),
+          });
+          const items = engine.getBacklog().map(({ nowStageState }) => ({
+            speaker: nowStageState.showName, text: nowStageState.showText,
+          }));
+          panelView.update({ ...locale, items });
+          content.scrollTop = content.scrollHeight;
+        } else if (key === 'flowchart') {
+          const chart = createFlowchart(content, {
+            jump: (id, node) => restore(() => engine.loadNode(id, node)),
+          });
+          panelView = chart;
+          run(async () => {
+            const unlocked = new Set(await engine.unlockedNodes());
+            if (chart !== panelView) return;
+            const items = chapters.map((entry, i) => ({
+              ...entry, label: '0' + (i + 1) + ' · ' + words.nodes[i],
+              unlocked: unlocked.has(entry.chart + '-' + entry.node),
+            }));
+            chart.update({ ...locale, items });
+          });
+        } else if (key === 'extra') {
+          const collected = engine.getPlayerData().appreciationData.cg;
+          panelView = createExtra(content, { preview: previewCg });
+          const items = endings.map((id, i) => {
+            const art = collected.find(item => item.name === id);
+            return { ...art, kind: 'cg', name: words.titles[i], locked: !art };
+          });
+          panelView.update({ ...locale, items });
+        }
+      }
+      byId('closePanel').onclick = closePanel;
+      byId('gallery').onclick = () => openPanel('extra');
+      panel.oncancel = (event) => {
+        event.preventDefault();
+        closePanel();
+      };
+
+      function renderGame() {
+        if (boot.getSnapshot().phase !== 'ready') return;
+        const view = engine.getSnapshot();
+        const playing = view.phase === 'playing';
+        if (view.language !== language) renderLabels(view.language);
+        const locale = { language, labels: words.labels };
+        byId('title').hidden = view.phase !== 'title';
+        byId('story').hidden = !playing;
+        byId('ending').hidden = view.phase !== 'ended';
+        byId('controls').inert = Boolean(view.busy);
+        byId('load').disabled = Boolean(view.busy);
+        if (view.error) notice.textContent = view.error;
+
+        if (view.phase === 'title') {
+          selector.update({ ...locale, languages: engine.languages });
+          title.update({
+            ...locale, title: document.title, canContinue: latestSlot !== undefined, panels: ['load', 'options', 'flowchart', 'extra'],
+          });
+        }
+        controls.update({
+          ...locale, auto: view.auto, fast: view.fast,
+          canPrevious: view.backlogLength >= (view.choice ? 1 : 2),
+          canAdvance: playing && !view.choice && !view.busy && !view.input && !view.error,
+          panels: [...(view.error ? [] : ['save']), 'load', 'options', 'backlog', 'flowchart', 'extra'],
+        });
+        const chapter = chapters.findIndex(entry => entry.scene === view.sceneId);
+        const ending = endings.findIndex(id => view.sceneId === id + '.txt');
+        byId('chapter').textContent = chapter >= 0
+          ? '0' + (chapter + 1) + ' · ' + words.nodes[chapter]
+          : ending >= 0 ? words.titles[ending] : '03 · ' + words.nodes[2];
+        if (view.phase === 'ended') {
+          document.querySelector('#ending small').textContent = 'END  ' + (ending + 1) + ' / ' + endings.length;
+          document.querySelector('#ending h2').textContent = words.titles[ending] ?? words.ending;
+        }
+        byId('choices').hidden = !view.choice;
+        choices.update({ ...locale, requestId: null, options: [], ...view.choice });
+        textbox.update({
+          ...locale,
+          dialogId: view.sceneId + ':' + view.sentenceId,
+          speaker: view.stage?.showName,
+          segments: view.dialog,
+          isRead: view.isRead,
+          performing: view.performing,
+          textDelay: view.textDelay,
+          blocked: Boolean(view.choice || view.busy || view.error),
+        });
+      }
+
+      // 4. 档位和存档内容都由引擎管理。页面只保留最近档位的编号。
+      async function run(operation) {
+        notice.textContent = '';
+        try {
+          await operation();
+        } catch (error) {
+          notice.textContent = error.message;
+        }
+      }
+
+      async function refreshSaves() {
+        const summaries = await engine.listSaves();
+        const [latest] = [...summaries].sort((a, b) => b.saveTime.localeCompare(a.saveTime));
+        latestSlot = latest?.slot;
+        if (engine.getSnapshot().phase === 'title') renderGame();
+        return summaries;
+      }
+
+      function openSaves(mode) {
+        if (saves.open) return;
+        pausePlayback();
+        const saving = mode === 'save';
+        const status = byId('saveStatus');
+        const close = byId('closeSaves');
+        const container = byId('slots');
+        byId('saveHeading').textContent = saving ? words.saveHeading : words.loadHeading;
+        let overwrite;
+        let savedMessage = '';
+        let visible = [];
+
+        // 控制器处理翻页和过期响应，只有读写成功才更新提示或关闭面板。
+        const controller = createSaveController({
+          mode,
+          pageSize,
+          list: refreshSaves,
+          async select(slot) {
+            if (saving) {
+              const number = String(slot + 1).padStart(2, '0');
+              await engine.save(slot);
+              savedMessage = words.saved + number;
+            } else {
+              await engine.load(slot);
+              closePanel();
+              byId('choices').querySelector('button:enabled')?.focus();
+            }
+          },
+          render(model) {
+            visible = model.summaries;
+            slots.update({ ...model, language, labels: words.labels });
+            container.inert = model.busy;
+            close.disabled = model.busy;
+            const hint = saving ? words.saveHint : words.loadHint;
+            status.textContent = model.busy ? words.busy : savedMessage || hint;
+            if (model.error) status.textContent = words.failed;
+            else if (!saving && !model.busy && !visible.length) status.textContent = words.empty;
+          },
+        });
+        const slots = createSaveSlots(container, {
+          selectPage(page) {
+            savedMessage = '';
+            container.querySelector('.ovn-slots').scrollTop = 0;
+            controller.selectPage(page);
+          },
+          selectSlot(slot) {
+            const occupied = visible.some((item) => item.slot === slot);
+            function commit() {
+              savedMessage = '';
+              controller.selectSlot(slot);
+            }
+            if (!saving || !occupied) return commit();
+            overwrite = createGlobalDialog(byId('game'), {
+              confirm() {
+                overwrite.destroy();
+                commit();
+              },
+              cancel: () => overwrite.destroy(),
+            });
+            overwrite.update({ language, title: words.overwrite });
+          },
+        });
+        function closePanel() {
+          overwrite?.destroy();
+          controller.destroy();
+          slots.destroy();
+          saves.oncancel = null;
+          close.onclick = null;
+          closeSaves = undefined;
+          saves.close();
+        }
+        closeSaves = closePanel;
+        close.onclick = closePanel;
+        saves.oncancel = (event) => {
+          event.preventDefault();
+          if (!close.disabled) closePanel();
+        };
+        saves.showModal();
+        const firstPage = saving ? 1 : Math.floor((latestSlot ?? 0) / pageSize) + 1;
+        controller.selectPage(firstPage);
+      }
+
+      byId('load').onclick = () => openSaves('load');
+      byId('restart').onclick = () => location.reload();
+      byId('story').onclick = (event) => {
+        if (event.target === byId('story')) engine.advance();
+      };
+      document.addEventListener('keydown', (event) => {
+        if (panel.open || saves.open || event.repeat || event.target !== document.body) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          engine.advance();
+        }
+      });
+
+      // 5. 先订阅再启动。页面离开时先停止接收快照，再释放 UI 和资源。
+      const offBoot = boot.subscribe(renderBoot);
+      const offGame = engine.subscribe(() => {
+        notice.textContent = '';
+        renderGame();
+      });
+      window.addEventListener('pagehide', async (event) => {
+        if (event.persisted) return;
+        offBoot();
+        offGame();
+        closeSaves?.();
+        for (const component of [loading, selector, title, choices, textbox]) component.destroy();
+        detach();
+        panelView?.destroy();
+        controls.destroy();
+        await engine.dispose();
+      });
+      renderBoot();
+      engine.boot().catch(console.warn);
+    </script>
+  </body>
+</html>

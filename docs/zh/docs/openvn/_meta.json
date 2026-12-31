@@ -1,0 +1,7 @@
+[
+  {"type":"file","name":"README","label":"OpenVN · 默认玩家模板"},
+  "config",
+  "screens",
+  "getRuntimeDir",
+  "getEngineManifestPath"
+]

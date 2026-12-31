@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "engineDir": "packages/openvn",
+  "gameDir": "packages/openvn/public/game",
+  "outputDir": "artifacts",
+  "targets": ["project", "web"],
+  "product": {
+    "id": "com.example.openvndemo",
+    "name": "灯塔来信",
+    "version": "1.0.0"
+  },
+  "project": { "archive": true },
+  "web": { "base": "./", "archive": true },
+  "android": { "variant": "debug", "versionCode": 1 },
+  "electron": { "platform": "win32", "arch": "x64", "format": "nsis", "chinaMirrors": true }
+}

@@ -1,0 +1,7 @@
+[
+  {"type":"file","name":"README","label":"OpenVN · Default player template"},
+  "config",
+  "screens",
+  "getRuntimeDir",
+  "getEngineManifestPath"
+]

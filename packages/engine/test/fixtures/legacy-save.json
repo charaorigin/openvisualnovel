@@ -1,0 +1,21 @@
+{
+  "index": 0,
+  "saveTime": "2024-01-01",
+  "sceneData": {
+    "sceneName": "旧场景",
+    "sceneUrl": "./game/scene/start.txt",
+    "currentSentenceId": 2,
+    "sceneStack": []
+  },
+  "nowStageState": {
+    "GameVar": { "score": 5 },
+    "showText": "灯塔",
+    "currentConcatDialogPrev": "灯",
+    "figNameLeft": "./game/figure/light.png",
+    "PerformList": [{ "script": { "command": 10 } }]
+  },
+  "backlog": [{
+    "saveScene": { "sceneName": "start.txt", "currentSentenceId": 1 },
+    "currentStageState": { "showText": "灯" }
+  }]
+}

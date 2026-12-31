@@ -1,0 +1,19 @@
+[
+  { "text": "引擎介绍", "link": "/features/", "position": "left" },
+  { "text": "互动示例", "link": "/examples/", "position": "left" },
+  { "text": "文档中心", "link": "/docs/", "position": "left", "activeMatch": "^/docs/(guide/|README|index|$)" },
+  { "text": "脚本教程", "link": "/docs/script/README", "position": "left", "activeMatch": "/docs/script/" },
+  {
+    "text": "API 参考",
+    "position": "left",
+    "items": [
+      { "text": "Engine · 剧情引擎", "link": "/docs/engine/README" },
+      { "text": "Parser · 剧本解析", "link": "/docs/parser/README" },
+      { "text": "React · 组件与 Pixi", "link": "/docs/react/README" },
+      { "text": "UI · 原生 DOM", "link": "/docs/ui/README" },
+      { "text": "OpenVN · 玩家模板", "link": "/docs/openvn/README" },
+      { "text": "Builder · 构建发布", "link": "/docs/builder/README" }
+    ]
+  },
+  { "text": "可视编辑器", "link": "https://charastudio.net", "position": "left", "rel": "noopener noreferrer" }
+]

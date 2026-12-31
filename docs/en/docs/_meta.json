@@ -1,0 +1,12 @@
+[
+  { "type": "file", "name": "README", "label": "Overview" },
+  { "type": "file", "name": "llm", "label": "LLM resources" },
+  { "type": "dir", "name": "guide", "label": "Getting started", "collapsible": true },
+  { "type": "dir", "name": "script", "label": "Scripting", "collapsed": true },
+  { "type": "dir", "name": "openvn", "label": "Player template", "collapsed": true },
+  { "type": "dir", "name": "engine", "label": "Engine · Story engine", "collapsed": true },
+  { "type": "dir", "name": "parser", "label": "Parser · Script parser", "collapsed": true },
+  { "type": "dir", "name": "react", "label": "React · Components and stage", "collapsed": true },
+  { "type": "dir", "name": "ui", "label": "UI · Native UI", "collapsed": true },
+  { "type": "dir", "name": "builder", "label": "Builder · Build and publish", "collapsed": true }
+]

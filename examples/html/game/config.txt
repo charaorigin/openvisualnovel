@@ -1,0 +1,4 @@
+Game_name:灯塔来信;
+Game_key:openvn-html-lighthouse-v2;
+Title_img:pier.webp;
+Enable_Appreciation:true;

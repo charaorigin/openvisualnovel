@@ -1,0 +1,20 @@
+node_modules/
+coverage/
+.vite/
+/build/
+/dist/
+/artifacts/
+/.openvn/cache/
+/.openvn/index/
+/openvn.build.local.json
+
+# Generated web assets and Electron packages
+/templates/android/www/
+/templates/electron/www/
+/templates/electron/dist/
+
+# Local signing keys
+*.keystore
+*.jks
+*.p12
+*.pem

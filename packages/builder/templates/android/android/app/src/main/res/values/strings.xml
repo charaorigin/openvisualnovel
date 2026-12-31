@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OpenVN</string>
+    <string name="title_activity_main">OpenVN</string>
+    <string name="package_name">com.example.openvndemo</string>
+    <string name="custom_url_scheme">com.example.openvndemo</string>
+</resources>

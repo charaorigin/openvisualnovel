@@ -1,0 +1,7 @@
+setVar:name=父 -local;
+callScene:child.txt -name=子 -score=3 -writeReturnTo=result;
+jumpLabel:success -when=result==4;
+:失败;
+label:success;
+:{name}收到{result};
+end;

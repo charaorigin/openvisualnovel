@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>OpenVN</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body,
+      #root {
+        margin: 0;
+        height: 100%;
+        background: #101d38;
+        color: #fff5da;
+      }
+
+      #root > [role="status"] {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        font: 1.15rem system-ui;
+      }
+    </style>
+    <script src="./openvn-host.js"></script>
+  </head>
+  <body>
+    <main id="root">
+      <div role="status">正在准备游戏…</div>
+    </main>
+    <script type="module" src="/src/main.react.tsx"></script>
+  </body>
+</html>

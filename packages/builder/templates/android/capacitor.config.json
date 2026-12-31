@@ -1,0 +1,6 @@
+{
+  "appId": "com.example.openvndemo",
+  "appName": "OpenVN",
+  "webDir": "www",
+  "server": { "hostname": "localhost", "androidScheme": "https" }
+}

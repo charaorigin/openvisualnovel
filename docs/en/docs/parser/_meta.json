@@ -1,0 +1,6 @@
+[
+  {"type":"file","name":"README","label":"Parser · Text parsing"},
+  {"type":"section-header","label":"API"},
+  "SceneParser",
+  "parseConfig"
+]

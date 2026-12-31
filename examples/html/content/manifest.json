@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "gameId": "openvn.html.lighthouse",
+  "release": "49c20bafcfe3b2f10ffaad9d",
+  "base": "releases/49c20bafcfe3b2f10ffaad9d/",
+  "preload": "all",
+  "packs": [
+    {
+      "id": "pack-0",
+      "path": "5d48c09fbf655a57cfc5c8d5a1c193846ee89be1f9b5988f3f793e59bd53466e.pack",
+      "codec": "raw",
+      "packedBytes": 3243420,
+      "unpackedBytes": 3243420,
+      "sha256": "5d48c09fbf655a57cfc5c8d5a1c193846ee89be1f9b5988f3f793e59bd53466e",
+      "files": [
+        {
+          "id": "background/boat.webp",
+          "offset": 0,
+          "size": 229054,
+          "mime": "image/webp"
+        },
+        {
+          "id": "background/home.webp",
+          "offset": 229054,
+          "size": 336874,
+          "mime": "image/webp"
+        },
+        {
+          "id": "background/paint.webp",
+          "offset": 565928,
+          "size": 284370,
+          "mime": "image/webp"
+        },
+        {
+          "id": "background/pier.webp",
+          "offset": 850298,
+          "size": 286716,
+          "mime": "image/webp"
+        },
+        {
+          "id": "background/post.webp",
+          "offset": 1137014,
+          "size": 289706,
+          "mime": "image/webp"
+        },
+        {
+          "id": "background/stars.webp",
+          "offset": 1426720,
+          "size": 433786,
+          "mime": "image/webp"
+        },
+        {
+          "id": "background/tower.webp",
+          "offset": 1860506,
+          "size": 391014,
+          "mime": "image/webp"
+        },
+        {
+          "id": "figure/he.webp",
+          "offset": 2251520,
+          "size": 223600,
+          "mime": "image/webp"
+        },
+        {
+          "id": "figure/jo.webp",
+          "offset": 2475120,
+          "size": 332668,
+          "mime": "image/webp"
+        },
+        {
+          "id": "figure/keeper.webp",
+          "offset": 2807788,
+          "size": 278796,
+          "mime": "image/webp"
+        },
+        {
+          "id": "figure/lin.webp",
+          "offset": 3086584,
+          "size": 156836,
+          "mime": "image/webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-1",
+      "path": "988a826166e1a6d7e546f9cfff70692b1a9e39250ad8c2aff24d0b6505753453.pack",
+      "codec": "gzip",
+      "packedBytes": 16654,
+      "unpackedBytes": 35271,
+      "sha256": "988a826166e1a6d7e546f9cfff70692b1a9e39250ad8c2aff24d0b6505753453",
+      "files": [
+        {
+          "id": "background/coast.svg",
+          "offset": 0,
+          "size": 5186,
+          "mime": "image/svg+xml"
+        },
+        {
+          "id": "config.txt",
+          "offset": 5186,
+          "size": 108,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/boat.txt",
+          "offset": 5294,
+          "size": 1108,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/en/boat.txt",
+          "offset": 6402,
+          "size": 1129,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/en/home.txt",
+          "offset": 7531,
+          "size": 1265,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/en/paint.txt",
+          "offset": 8796,
+          "size": 1129,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/en/post.txt",
+          "offset": 9925,
+          "size": 3983,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/en/signal.txt",
+          "offset": 13908,
+          "size": 1039,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/en/stars.txt",
+          "offset": 14947,
+          "size": 1328,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/en/start.txt",
+          "offset": 16275,
+          "size": 2456,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/en/tower.txt",
+          "offset": 18731,
+          "size": 2592,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/home.txt",
+          "offset": 21323,
+          "size": 1237,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/paint.txt",
+          "offset": 22560,
+          "size": 1138,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/post.txt",
+          "offset": 23698,
+          "size": 3961,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/signal.txt",
+          "offset": 27659,
+          "size": 1104,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/stars.txt",
+          "offset": 28763,
+          "size": 1402,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/start.txt",
+          "offset": 30165,
+          "size": 2424,
+          "mime": "text/plain"
+        },
+        {
+          "id": "scene/tower.txt",
+          "offset": 32589,
+          "size": 2607,
+          "mime": "text/plain"
+        },
+        {
+          "id": "template/template.json",
+          "offset": 35196,
+          "size": 75,
+          "mime": "application/json"
+        }
+      ]
+    }
+  ]
+}

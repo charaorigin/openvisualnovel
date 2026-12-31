@@ -1,0 +1,35 @@
+name: Release OpenVN to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: ${{ !github.event.release.prerelease }}
+    uses: ./.github/workflows/build-npm.yml
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-ubuntu-latest-24
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Publish the verified OpenVN package
+        env:
+          # Optional for the first publish, before npm Trusted Publishing is set up.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish "./charaorigin-openvn-${GITHUB_REF_NAME#v}.tgz" --access public --tag latest --registry=https://registry.npmjs.org/

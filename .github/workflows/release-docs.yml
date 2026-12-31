@@ -1,0 +1,119 @@
+name: Release OpenVN Docs
+
+on:
+  push:
+    tags: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-docs
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    env:
+      TARGET: ${{ vars.DOCS_PROVIDER || 'github' }}
+      PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+
+      - name: Read GitHub Pages URL
+        if: env.TARGET == 'github'
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Resolve documentation URL
+        env:
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          PAGES_PATH: ${{ steps.pages.outputs.base_path }}
+          CUSTOM_ORIGIN: ${{ vars.DOCS_ORIGIN }}
+        run: |
+          case "$TARGET" in
+            github)
+              origin="${PAGES_ORIGIN:?Enable GitHub Pages with GitHub Actions as the source}"
+              base="${PAGES_PATH%/}/"
+              ;;
+            cloudflare)
+              : "${PROJECT:?Set CLOUDFLARE_PAGES_PROJECT}"
+              origin="${CUSTOM_ORIGIN:-https://$PROJECT.pages.dev}"
+              base=/
+              ;;
+            *) echo "::error::DOCS_PROVIDER must be github or cloudflare"; exit 1 ;;
+          esac
+          echo "DOCS_ORIGIN=${origin%/}" >> "$GITHUB_ENV"
+          echo "DOCS_BASE=$base" >> "$GITHUB_ENV"
+
+      - run: npm ci
+        working-directory: docs
+      - run: npm run build
+        working-directory: docs
+        env:
+          DOCS_REPOSITORY: ${{ github.server_url }}/${{ github.repository }}
+          DOCS_REF: ${{ github.sha }}
+
+      - uses: actions/upload-pages-artifact@v3
+        if: env.TARGET == 'github'
+        with:
+          path: docs/doc_build
+
+      - uses: actions/upload-artifact@v4
+        if: env.TARGET == 'cloudflare'
+        with:
+          name: docs-cloudflare
+          path: docs/doc_build
+          if-no-files-found: error
+          retention-days: 1
+
+  github-pages:
+    needs: build
+    if: (vars.DOCS_PROVIDER || 'github') == 'github'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  cloudflare-pages:
+    needs: build
+    if: vars.DOCS_PROVIDER == 'cloudflare'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs-cloudflare
+          path: site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+          PRODUCTION_BRANCH: ${{ vars.CLOUDFLARE_PAGES_BRANCH || github.event.repository.default_branch }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set CLOUDFLARE_ACCOUNT_ID}"
+          npx --yes wrangler@4 pages deploy site --project-name "$PROJECT" \
+            --branch "$PRODUCTION_BRANCH" --commit-hash "$GITHUB_SHA"
