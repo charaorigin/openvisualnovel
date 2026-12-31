@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="46" viewBox="0 0 140 46" lang="en">
+  <title>Quick start</title>
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop offset="0" stop-color="#929294"/>
+      <stop offset=".6" stop-color="#181819"/>
+      <stop offset="1" stop-color="#030304"/>
+    </linearGradient>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b4b4d"/>
+      <stop offset=".18" stop-color="#29292b"/>
+      <stop offset=".53" stop-color="#141415"/>
+      <stop offset=".84" stop-color="#09090a"/>
+      <stop offset="1" stop-color="#1d1d1e"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="136" height="40" rx="11" opacity=".1"/>
+  <rect x="2" y="2" width="136" height="41" rx="11" fill="url(#rim)"/>
+  <rect x="3" y="3" width="134" height="38.5" rx="10" fill="url(#face)"/>
+  <path d="M4 13Q4 4 14 4h112q10 0 10 9v3Q96 24 4 19Z" fill="white" opacity=".16"/>
+  <path d="M5 12Q6 4 15 4h110q9 0 10 8" stroke="white" opacity=".7" fill="none"/>
+  <path d="M5 33q1 7 10 7h110q9 0 10-7" stroke="white" opacity=".28" fill="none"/>
+  <g transform="translate(18 13) scale(.75)" color="#ffffff" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M4 5l7 7-7 7m9 0h7"/>
+  </g>
+  <text x="83.5" y="27" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#ffffff">Quick start</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="46" viewBox="0 0 140 46" lang="zh">
+  <title>项目官网</title>
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop offset="0" stop-color="#dadada"/>
+      <stop offset=".6" stop-color="#c2c2c2"/>
+      <stop offset="1" stop-color="#999999"/>
+    </linearGradient>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".18" stop-color="#fdfdfd"/>
+      <stop offset=".53" stop-color="#f1f1f1"/>
+      <stop offset=".84" stop-color="#e9e9e9"/>
+      <stop offset="1" stop-color="#f8f8f8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="136" height="40" rx="11" opacity=".1"/>
+  <rect x="2" y="2" width="136" height="41" rx="11" fill="url(#rim)"/>
+  <rect x="3" y="3" width="134" height="38.5" rx="10" fill="url(#face)"/>
+  <path d="M4 13Q4 4 14 4h112q10 0 10 9v3Q96 24 4 19Z" fill="white" opacity=".65"/>
+  <path d="M5 12Q6 4 15 4h110q9 0 10 8" stroke="white" opacity="1" fill="none"/>
+  <path d="M5 33q1 7 10 7h110q9 0 10-7" stroke="white" opacity="1" fill="none"/>
+  <g transform="translate(26 13) scale(.75)" color="#141414" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/>
+  </g>
+  <text x="83.5" y="27" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#141414">项目官网</text>
+</svg>

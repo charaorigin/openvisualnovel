@@ -1,24 +1,29 @@
 <p align="center">
-  <a href="https://openvisualnovel.com/"><img src="assets/OVN-black.png" width="360" alt="OpenVN Logo"></a>
+  <a href="https://openvisualnovel.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/OVN-white.png">
+      <img src="assets/OVN-black.png" width="152" alt="OpenVN">
+    </picture>
+  </a>
 </p>
 
-<h1 align="center">Open Visual Novel (OpenVN)</h1>
+<h1 align="center">Open Visual Novel</h1>
 
 <p align="center">
-  <a href="README.md">中文</a> · <a href="README_EN.md">English</a> · <a href="README_JP.md">日本語</a> · <strong>한국어</strong> · <a href="README_FR.md">Français</a>
+  OpenVN은 오픈 소스 웹 비주얼 노벨 엔진입니다.<br>
+  대사와 분기, 연출을 텍스트로 작성하고 브라우저에서 미리 본 뒤 정적 웹사이트로 배포하세요.
 </p>
 
 <p align="center">
-  <strong>오픈 소스 · 올인원 · 확장 가능</strong>한 웹 비주얼 노벨 엔진
+  <a href="https://openvisualnovel.com/docs/guide/quick-start.html"><img src="assets/readme/ko/start.svg" alt="빠른 시작" width="140" height="46"></a>
+  <a href="https://openvisualnovel.com/examples/"><img src="assets/readme/ko/demo.svg" alt="체험판" width="140" height="46"></a>
+  <a href="https://openvisualnovel.com/docs/"><img src="assets/readme/ko/docs.svg" alt="중국어 문서" width="140" height="46"></a>
+  <a href="https://openvisualnovel.com/"><img src="assets/readme/ko/website.svg" alt="홈페이지" width="140" height="46"></a>
 </p>
 
 <p align="center">
-  <img src="assets/OVN-banner-en.png" width="100%" alt="OpenVN 홍보 배너">
+  <a href="README.md">中文</a>&ensp;<a href="README_EN.md">English</a>&ensp;<a href="README_JP.md">日本語</a>&ensp;<kbd>&nbsp;한국어&nbsp;</kbd>&ensp;<a href="README_FR.md">Français</a>
 </p>
-
-OpenVN은 웹용 오픈 소스 비주얼 노벨 엔진입니다. 대사와 분기, 연출을 일반 텍스트로 작성하고 브라우저에서 미리 본 뒤 정적 웹사이트로 배포할 수 있습니다. 현재 개발 초기 단계입니다.
-
-[공식 사이트](https://openvisualnovel.com/) · [중국어 문서](https://openvisualnovel.com/docs/) · [체험판](https://openvisualnovel.com/examples/) · [빠른 시작](https://openvisualnovel.com/docs/guide/quick-start.html) · [스크립트 입문](https://openvisualnovel.com/docs/script/README.html) · [개발 가이드](https://openvisualnovel.com/docs/guide/development.html) · [배포 방법](https://openvisualnovel.com/docs/guide/release.html)
 
 ## 《등대에서 온 편지》(灯塔来信) 플레이 화면
 
@@ -43,7 +48,7 @@ OpenVN은 웹용 오픈 소스 비주얼 노벨 엔진입니다. 대사와 분�
 
 ## 빠른 시작
 
-Node.js 24 LTS를 권장합니다. npm으로 OpenVN CLI를 전역에 한 번만 설치하세요.
+[Node.js 24 LTS](https://nodejs.org/)를 권장합니다. npm으로 OpenVN CLI를 전역에 한 번만 설치하세요.
 
 ```sh
 npm install -g @charaorigin/openvn
@@ -61,6 +66,8 @@ openvn dev
 현재 폴더가 비어 있다면 처음 두 줄 대신 `openvn init .`을 실행해도 됩니다.
 
 터미널에 표시된 주소를 열고 **开始游戏**(게임 시작)를 선택하면 기본 예제를 중국어로 플레이할 수 있습니다. 작품 설정과 프로젝트별 저장 키는 `public/game/config.txt`에 있습니다.
+
+시각 편집기를 선호한다면 [CharaStudio](https://charastudio.net/)에서 OpenVN 프로젝트를 만들고 편집할 수 있습니다.
 
 ## 분기가 있는 장면 쓰기
 
@@ -85,7 +92,8 @@ end;
 
 손전등을 선택하면 건너편에서도 불빛이 **3번** 깜빡입니다. 종이배를 선택하면 배가 물살을 타고 떠갑니다. 두 경로 모두 우체국 문을 잠그러 가자는 린시의 대사로 끝납니다.
 
-### 스크립트 읽는 법
+<details>
+<summary><strong>스크립트 해설과 명령어 참고 자료</strong></summary>
 
 기본 형식은 `명령:내용 -매개변수=값 -옵션;`입니다. 논리적 한 줄에 명령을 하나씩 쓰고 구분 기호는 반각으로 입력하세요. 명령은 대소문자를 구분합니다. 이스케이프하지 않은 첫 `;` 뒤는 주석입니다. 본문에 세미콜론을 표시하려면 `\;`를 쓰세요.
 
@@ -99,9 +107,11 @@ end;
 
 [첫 수업](https://openvisualnovel.com/docs/script/first-story.html)에서 이름을 입력받고 소지금에 따라 표를 살 수 있는지 결정해 보세요. 연출 방법은 [배경 음악](https://openvisualnovel.com/docs/script/bgm.html), [효과음](https://openvisualnovel.com/docs/script/playEffect.html), [전환 효과](https://openvisualnovel.com/docs/script/setTransition.html)를 참고하세요.
 
+</details>
+
 ## 점검과 빌드
 
-Ctrl+C로 개발 서버를 종료하고 프로젝트 폴더에서 아래 명령을 실행하세요.
+<kbd>Ctrl</kbd> + <kbd>C</kbd>로 개발 서버를 종료하고 프로젝트 폴더에서 아래 명령을 실행하세요.
 
 ```sh
 openvn doctor
@@ -112,9 +122,16 @@ openvn preview
 
 두 경로를 확인한 후 `dist/` 폴더 전체를 HTTPS 정적 사이트에 배포하세요. 다른 플랫폼으로 배포하려면 [CLI 내보내기 가이드](https://openvisualnovel.com/docs/builder/README.html)를 참고하세요.
 
-## 개발 참여
+## 개발과 기여
 
-[기여 가이드](CONTRIBUTING.md) · [파서](https://openvisualnovel.com/docs/parser/README.html) · [Engine API](https://openvisualnovel.com/docs/engine/README.html) · [플레이어 템플릿](https://openvisualnovel.com/docs/openvn/README.html) · [React 컴포넌트](https://openvisualnovel.com/docs/react/README.html) · [DOM 컴포넌트](https://openvisualnovel.com/docs/ui/README.html)
+OpenVN은 개발 초기 단계입니다. 버그 제보와 문서 개선, 코드 기여를 환영합니다.
+
+| 작업 | 관련 문서 |
+| --- | --- |
+| **제작과 배포** | [스크립트 입문](https://openvisualnovel.com/docs/script/README.html) · [배포 방법](https://openvisualnovel.com/docs/guide/release.html) |
+| **엔진 통합** | [파서](https://openvisualnovel.com/docs/parser/README.html) · [Engine API](https://openvisualnovel.com/docs/engine/README.html) |
+| **플레이어 맞춤 설정** | [화면 개발](https://openvisualnovel.com/docs/guide/development.html) · [플레이어 템플릿](https://openvisualnovel.com/docs/openvn/README.html) · [React 컴포넌트](https://openvisualnovel.com/docs/react/README.html) · [DOM 컴포넌트](https://openvisualnovel.com/docs/ui/README.html) |
+| **개발 참여** | [기여 가이드](CONTRIBUTING.md) · [변경 기록](CHANGELOG.md) |
 
 ## 감사의 말
 
@@ -124,9 +141,15 @@ openvn preview
 
 OpenVN을 후원해 주신 두 회사에 감사드립니다.
 
-- [**CharaGateway**](https://charagateway.com/)는 개발자가 대규모 언어 모델과 이미지, 동영상, 오디오, 3D 에셋 생성 서비스를 이용할 수 있도록 API를 제공합니다.
-- [**CharaStudio**](https://charastudio.net/)는 캐릭터 설정, 이야기 구성, 소설 집필과 만화 콘티 제작을 지원하는 AI 창작 플랫폼입니다.
+| 후원사 | 서비스 |
+| --- | --- |
+| [**CharaGateway**](https://charagateway.com/) | 개발자가 대규모 언어 모델과 이미지, 동영상, 오디오, 3D 에셋 생성 서비스를 이용할 수 있도록 API를 제공합니다. |
+| [**CharaStudio**](https://charastudio.net/) | 캐릭터 설정, 이야기 구성, 소설 집필과 만화 콘티 제작을 지원하는 AI 창작 플랫폼입니다. |
 
 ## 라이선스
 
 엔진은 [MPL-2.0](LICENSE)으로 공개됩니다. 빌드 배포 시 변경 사항을 포함한 해당 버전의 MPL 적용 소스 코드를 구하는 방법을 안내하세요. 저작권 표시를 유지하고 글꼴, 에셋, 외부 컴포넌트의 라이선스는 각각 확인하세요.
+
+<p align="center">
+  <a href="#open-visual-novel">↑ 맨 위로</a>
+</p>

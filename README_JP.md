@@ -1,24 +1,29 @@
 <p align="center">
-  <a href="https://openvisualnovel.com/"><img src="assets/OVN-black.png" width="360" alt="OpenVN Logo"></a>
+  <a href="https://openvisualnovel.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/OVN-white.png">
+      <img src="assets/OVN-black.png" width="152" alt="OpenVN">
+    </picture>
+  </a>
 </p>
 
-<h1 align="center">Open Visual Novel (OpenVN)</h1>
+<h1 align="center">Open Visual Novel</h1>
 
 <p align="center">
-  <a href="README.md">中文</a> · <a href="README_EN.md">English</a> · <strong>日本語</strong> · <a href="README_KO.md">한국어</a> · <a href="README_FR.md">Français</a>
+  OpenVN はブラウザーで動くオープンソースのノベルゲームエンジンです。<br>
+  会話や分岐、演出をテキストで書き、ブラウザーで確認してから静的サイトとして公開できます。
 </p>
 
 <p align="center">
-  <strong>オープンソース · オールインワン · 拡張可能</strong>なウェブ向けノベルゲームエンジン
+  <a href="https://openvisualnovel.com/docs/guide/quick-start.html"><img src="assets/readme/ja/start.svg" alt="はじめに" width="140" height="46"></a>
+  <a href="https://openvisualnovel.com/examples/"><img src="assets/readme/ja/demo.svg" alt="デモ体験" width="140" height="46"></a>
+  <a href="https://openvisualnovel.com/docs/"><img src="assets/readme/ja/docs.svg" alt="中国語資料" width="140" height="46"></a>
+  <a href="https://openvisualnovel.com/"><img src="assets/readme/ja/website.svg" alt="公式サイト" width="140" height="46"></a>
 </p>
 
 <p align="center">
-  <img src="assets/OVN-banner-en.png" width="100%" alt="OpenVN プロモーションバナー">
+  <a href="README.md">中文</a>&ensp;<a href="README_EN.md">English</a>&ensp;<kbd>&nbsp;日本語&nbsp;</kbd>&ensp;<a href="README_KO.md">한국어</a>&ensp;<a href="README_FR.md">Français</a>
 </p>
-
-OpenVN はブラウザーで動くオープンソースのノベルゲームエンジンです。会話や分岐、演出をテキストで書き、ブラウザーで確認してから静的サイトとして公開できます。現在は開発初期の段階です。
-
-[公式サイト](https://openvisualnovel.com/) · [中国語ドキュメント](https://openvisualnovel.com/docs/) · [体験版](https://openvisualnovel.com/examples/) · [クイックスタート](https://openvisualnovel.com/docs/guide/quick-start.html) · [スクリプト入門](https://openvisualnovel.com/docs/script/README.html) · [開発ガイド](https://openvisualnovel.com/docs/guide/development.html) · [公開手順](https://openvisualnovel.com/docs/guide/release.html)
 
 ## 『灯台からの手紙』（灯塔来信）のゲーム画面
 
@@ -43,7 +48,7 @@ OpenVN はブラウザーで動くオープンソースのノベルゲームエ�
 
 ## クイックスタート
 
-Node.js 24 LTS を推奨します。初回のみ、npm で OpenVN CLI をグローバルにインストールします。
+[Node.js 24 LTS](https://nodejs.org/) を推奨します。初回のみ、npm で OpenVN CLI をグローバルにインストールします。
 
 ```sh
 npm install -g @charaorigin/openvn
@@ -61,6 +66,8 @@ openvn dev
 現在のディレクトリが空なら、最初の 2 行を `openvn init .` に置き換えられます。
 
 ターミナルに表示された URL を開き、「开始游戏」（ゲーム開始）を選ぶと、中国語のサンプルを遊べます。作品の設定とプロジェクトごとに固有のセーブキーは `public/game/config.txt` にあります。
+
+画面を見ながら制作する場合は、[CharaStudio](https://charastudio.net/) で OpenVN プロジェクトを作成・編集できます。
 
 ## 分岐のあるシーンを書いてみる
 
@@ -85,7 +92,8 @@ end;
 
 懐中電灯を選ぶと対岸からも **3 回** 光が返ってきます。紙の舟を選ぶと舟が流れていきます。どちらのルートも、最後は林汐が郵便局の戸締まりに誘う場面に合流します。
 
-### スクリプトの読み方
+<details>
+<summary><strong>スクリプトの読み方とコマンド一覧</strong></summary>
 
 基本形は `コマンド:内容 -引数=値 -フラグ;` です。論理行ごとに命令を一つ書き、区切りには半角記号を使います。コマンドは大文字と小文字を区別します。エスケープされていない最初の `;` 以降はコメントです。本文中のセミコロンは `\;` と書きます。
 
@@ -99,9 +107,11 @@ end;
 
 [最初のレッスン](https://openvisualnovel.com/docs/script/first-story.html)では名前の入力と所持金による分岐を試せます。演出については [BGM](https://openvisualnovel.com/docs/script/bgm.html)、[効果音](https://openvisualnovel.com/docs/script/playEffect.html)、[トランジション](https://openvisualnovel.com/docs/script/setTransition.html)をご覧ください。
 
+</details>
+
 ## 確認とビルド
 
-Ctrl+C で開発サーバーを止め、作品のディレクトリで次のコマンドを実行します。
+<kbd>Ctrl</kbd> + <kbd>C</kbd> で開発サーバーを止め、作品のディレクトリで次のコマンドを実行します。
 
 ```sh
 openvn doctor
@@ -112,9 +122,16 @@ openvn preview
 
 両方のルートを確認し、`dist/` 全体を HTTPS 対応の静的サイトに配置します。他のプラットフォームへの出力は [CLI の書き出しガイド](https://openvisualnovel.com/docs/builder/README.html)をご覧ください。
 
-## 開発への参加
+## 開発と貢献
 
-[貢献ガイド](CONTRIBUTING.md) · [パーサー](https://openvisualnovel.com/docs/parser/README.html) · [Engine API](https://openvisualnovel.com/docs/engine/README.html) · [プレイヤーテンプレート](https://openvisualnovel.com/docs/openvn/README.html) · [React コンポーネント](https://openvisualnovel.com/docs/react/README.html) · [DOM コンポーネント](https://openvisualnovel.com/docs/ui/README.html)
+OpenVN は開発初期の段階です。不具合の報告、ドキュメントの改善、コードの貢献を歓迎します。
+
+| 目的 | 関連資料 |
+| --- | --- |
+| **制作と公開** | [スクリプト入門](https://openvisualnovel.com/docs/script/README.html) · [公開手順](https://openvisualnovel.com/docs/guide/release.html) |
+| **エンジンの組み込み** | [パーサー](https://openvisualnovel.com/docs/parser/README.html) · [Engine API](https://openvisualnovel.com/docs/engine/README.html) |
+| **プレイヤーのカスタマイズ** | [画面開発](https://openvisualnovel.com/docs/guide/development.html) · [プレイヤーテンプレート](https://openvisualnovel.com/docs/openvn/README.html) · [React コンポーネント](https://openvisualnovel.com/docs/react/README.html) · [DOM コンポーネント](https://openvisualnovel.com/docs/ui/README.html) |
+| **開発への参加** | [貢献ガイド](CONTRIBUTING.md) · [変更履歴](CHANGELOG.md) |
 
 ## 謝辞
 
@@ -124,9 +141,15 @@ openvn preview
 
 OpenVN をご支援くださるスポンサーの皆さまに感謝します。
 
-- [**CharaGateway**](https://charagateway.com/) は、大規模言語モデルや画像、動画、音声、3D 素材の生成サービスを利用できる API を開発者に提供しています。
-- [**CharaStudio**](https://charastudio.net/) は、キャラクターの設計、物語の構成、小説の執筆、漫画のネーム制作を支援する AI 創作プラットフォームです。
+| スポンサー | サービス |
+| --- | --- |
+| [**CharaGateway**](https://charagateway.com/) | 大規模言語モデルや画像、動画、音声、3D 素材の生成サービスを利用できる API を開発者に提供しています。 |
+| [**CharaStudio**](https://charastudio.net/) | キャラクターの設計、物語の構成、小説の執筆、漫画のネーム制作を支援する AI 創作プラットフォームです。 |
 
 ## ライセンス
 
 エンジンは [MPL-2.0](LICENSE) で公開しています。ビルドを配布する際は、変更分を含む対応バージョンの MPL 対象ソースコードの入手方法を明記してください。著作権表示を保持し、フォント、素材、外部コンポーネントのライセンスは個別に確認してください。
+
+<p align="center">
+  <a href="#open-visual-novel">↑ 先頭に戻る</a>
+</p>
