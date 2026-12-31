@@ -20,8 +20,10 @@ jobs:
       contents: read
       pages: read
     env:
-      TARGET: ${{ vars.DOCS_PROVIDER || 'github' }}
-      PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+      TARGET: ${{ vars.DOCS_PROVIDER || secrets.DOCS_PROVIDER || 'cloudflare' }}
+    outputs:
+      # Pass a boolean because GitHub redacts outputs matching a secret value.
+      github_pages: ${{ env.TARGET == 'github' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,7 +44,8 @@ jobs:
         env:
           PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
           PAGES_PATH: ${{ steps.pages.outputs.base_path }}
-          CUSTOM_ORIGIN: ${{ vars.DOCS_ORIGIN }}
+          CUSTOM_ORIGIN: ${{ vars.DOCS_ORIGIN || secrets.DOCS_ORIGIN }}
+          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || secrets.CLOUDFLARE_PAGES_PROJECT }}
         run: |
           case "$TARGET" in
             github)
@@ -82,7 +85,7 @@ jobs:
 
   github-pages:
     needs: build
-    if: (vars.DOCS_PROVIDER || 'github') == 'github'
+    if: needs.build.outputs.github_pages == 'true'
     runs-on: ubuntu-24.04
     permissions:
       pages: write
@@ -96,7 +99,7 @@ jobs:
 
   cloudflare-pages:
     needs: build
-    if: vars.DOCS_PROVIDER == 'cloudflare'
+    if: needs.build.outputs.github_pages == 'false'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
@@ -110,8 +113,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
-          PRODUCTION_BRANCH: ${{ vars.CLOUDFLARE_PAGES_BRANCH || github.event.repository.default_branch }}
+          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || secrets.CLOUDFLARE_PAGES_PROJECT }}
+          PRODUCTION_BRANCH: ${{ vars.CLOUDFLARE_PAGES_BRANCH || secrets.CLOUDFLARE_PAGES_BRANCH || github.event.repository.default_branch }}
         run: |
           : "${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Set CLOUDFLARE_ACCOUNT_ID}"
