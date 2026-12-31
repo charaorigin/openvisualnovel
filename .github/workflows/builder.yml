@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,7 +32,7 @@ jobs:
 
   source-web:
     needs: check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       digest: ${{ steps.build.outputs.digest }}
     steps:
@@ -91,7 +91,7 @@ jobs:
   android-debug:
     needs: source-web
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -134,7 +134,7 @@ jobs:
   android-release:
     needs: source-web
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: android-release
     steps:
       - uses: actions/checkout@v4
@@ -182,7 +182,7 @@ jobs:
   collect:
     needs: [check, source-web, desktop, android-debug, android-release]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:

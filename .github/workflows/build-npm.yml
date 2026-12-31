@@ -15,7 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         # Keep the full compatibility matrix for manual runs.
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest"]') }}
+        # Playwright 1.58.2 supports Ubuntu 24.04, but not 26.04.
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-24.04","windows-latest"]' || '["ubuntu-24.04"]') }}
         node: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["20.19.0","22.13.0","24"]' || '["24"]') }}
     runs-on: ${{ matrix.os }}
     steps:
@@ -45,6 +46,6 @@ jobs:
       - run: npm run release:smoke -- ${{ github.event_name == 'push' && '--cli' || '' }}
       - uses: actions/upload-artifact@v4
         with:
-          name: npm-${{ matrix.os }}-${{ matrix.node }}
+          name: npm-${{ runner.os }}-${{ matrix.node }}
           path: artifacts/npm/tarballs/
           if-no-files-found: error

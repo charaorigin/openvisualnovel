@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     if: github.event.deleted != true
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: read
@@ -83,7 +83,7 @@ jobs:
   github-pages:
     needs: build
     if: (vars.DOCS_PROVIDER || 'github') == 'github'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
@@ -97,7 +97,7 @@ jobs:
   cloudflare-pages:
     needs: build
     if: vars.DOCS_PROVIDER == 'cloudflare'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
         with:

@@ -9,8 +9,7 @@ on:
 # 任务
 jobs:
   build-openvn-static-webpage :
-    # 服务器环境：最新版 Ubuntu
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       # 拉取代码
       - name: Checkout
@@ -35,7 +34,7 @@ jobs:
         run: npm run build && cd ./packages/openvn && touch dist/.nojekyll
 
   browser-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
