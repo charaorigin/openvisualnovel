@@ -1,6 +1,6 @@
 {
   "name": "@charaorigin/openvn-template",
-  "version": "1.0.0",
+  "version": "1.0.0-beta",
   "scripts": {
     "dev": "node scripts/prepare-public.mjs dev",
     "build": "tsc --noEmit && node scripts/prepare-public.mjs build",
@@ -13,8 +13,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@charaorigin/openvn-engine": "1.0.0",
-    "@charaorigin/openvn-react": "1.0.0",
+    "@charaorigin/openvn-engine": "1.0.0-beta",
+    "@charaorigin/openvn-react": "1.0.0-beta",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },

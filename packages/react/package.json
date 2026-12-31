@@ -1,6 +1,6 @@
 {
   "name": "@charaorigin/openvn-react",
-  "version": "1.0.0",
+  "version": "1.0.0-beta",
   "private": true,
   "files": [
     "dist",

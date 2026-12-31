@@ -31,7 +31,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Run workspace tests
-        if: github.event_name != 'push'
+        if: github.ref_type == 'tag' || github.event_name != 'push'
         shell: bash
         run: |
           npm test
@@ -40,10 +40,10 @@ jobs:
       - run: npm run release:stage
       - run: npm run release:pack
       - name: Check npm release tag and archive
-        if: github.event_name == 'release'
-        run: node scripts/npm/check-release.mjs "$GITHUB_REF_NAME"
+        if: github.event_name == 'release' || (github.event_name == 'push' && github.ref_type == 'tag')
+        run: node scripts/npm/check-release.mjs "$GITHUB_REF_NAME" "${{ github.event_name == 'push' && 'beta' || 'latest' }}"
       - run: npx playwright install --with-deps chromium
-      - run: npm run release:smoke -- ${{ github.event_name == 'push' && '--cli' || '' }}
+      - run: npm run release:smoke -- ${{ github.event_name == 'push' && github.ref_type == 'branch' && '--cli' || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: npm-${{ runner.os }}-${{ matrix.node }}

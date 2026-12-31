@@ -1,6 +1,6 @@
 {
   "name": "@charaorigin/openvn-ui",
-  "version": "1.0.0",
+  "version": "1.0.0-beta",
   "description": "Standalone OpenVN components and DOM stage",
   "license": "MPL-2.0",
   "type": "module",

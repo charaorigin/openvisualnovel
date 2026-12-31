@@ -1,6 +1,6 @@
 {
   "name": "@charaorigin/openvn",
-  "version": "1.0.0",
+  "version": "1.0.0-beta",
   "description": "OpenVN visual novel engine and command-line tools for creating, previewing and publishing games.",
   "bin": {
     "openvn": "packages/cli/bin/openvn.mjs",

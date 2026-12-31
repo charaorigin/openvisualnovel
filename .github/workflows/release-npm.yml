@@ -1,6 +1,8 @@
 name: Release OpenVN to npm
 
 on:
+  push:
+    tags: ['v*.*.*-beta', 'v*.*.*-beta.*']
   release:
     types: [published]
 
@@ -9,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    if: ${{ !github.event.release.prerelease }}
+    if: (github.event_name == 'push' && !github.event.deleted) || (github.event_name == 'release' && !github.event.release.prerelease)
     uses: ./.github/workflows/build-npm.yml
 
   publish:
@@ -32,4 +34,5 @@ jobs:
         env:
           # Optional for the first publish, before npm Trusted Publishing is set up.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish "./charaorigin-openvn-${GITHUB_REF_NAME#v}.tgz" --access public --tag latest --registry=https://registry.npmjs.org/
+          DIST_TAG: ${{ github.event_name == 'push' && 'beta' || 'latest' }}
+        run: npm publish "./charaorigin-openvn-${GITHUB_REF_NAME#v}.tgz" --access public --tag "$DIST_TAG" --registry=https://registry.npmjs.org/

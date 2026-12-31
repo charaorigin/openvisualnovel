@@ -1,6 +1,6 @@
 {
   "name": "@charaorigin/openvn-engine",
-  "version": "1.0.0",
+  "version": "1.0.0-beta",
   "private": true,
   "type": "module",
   "main": "./dist/index.js",
@@ -26,7 +26,7 @@
     "test": "npm run build && vitest run test/unit test/integration"
   },
   "dependencies": {
-    "@charaorigin/openvn-parser": "1.0.0",
+    "@charaorigin/openvn-parser": "1.0.0-beta",
     "angular-expressions": "~1.6.0"
   },
   "devDependencies": {

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "id": "openvn.engine",
   "name": "OpenVN",
-  "version": "1.0.0",
+  "version": "1.0.0-beta",
   "type": "custom",
   "openvnVersion": "1.0.0",
   "description": "用文本脚本创作并在浏览器中运行视觉小说",

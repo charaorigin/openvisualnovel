@@ -1,6 +1,6 @@
 {
   "name": "@charaorigin/openvn-cli",
-  "version": "1.0.0",
+  "version": "1.0.0-beta",
   "description": "Create, develop, build and preview independent OpenVN projects",
   "license": "MPL-2.0",
   "type": "module",
